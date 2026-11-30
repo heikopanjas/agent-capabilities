@@ -10,10 +10,10 @@ Confidence markers: ★ spec / stable · ◆ documented current · ○ observed 
 
 ## Claude Code — Anthropic
 
-Default: `default` resolves to Claude Opus 5.5 on Pro, Max, Ultra, Team, Enterprise, the Anthropic API, Claude Platform on AWS, Amazon Bedrock and Google Cloud's Agent Platform; Claude Sonnet 4.5 on Microsoft Foundry
+Default: `default` resolves to Claude Opus 5.5 on Pro, Max, Ultra, Team, Enterprise, the Anthropic API, Claude Platform on AWS, Amazon Bedrock and Google Cloud's Agent Platform; Claude Sonnet 5.5 on Microsoft Foundry
 Select: `--model <alias|id>`, `/model`, `model` in `~/.claude/settings.json`, `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_MODEL`, `model:` in subagent frontmatter; `opusplan` uses `opus` in plan mode and `sonnet` otherwise
 Providers: Anthropic API, Claude Platform on AWS, Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, LLM gateways via `ANTHROPIC_BASE_URL`
-ID format: Anthropic model ID (`claude-opus-5-5`); Bedrock takes an inference profile ID or ARN, Foundry a deployment name, Agent Platform a version name. A `[1m]` suffix requests the 1M context window. Aliases resolve per provider (on Bedrock and Agent Platform `sonnet` is Claude Sonnet 4.5 and `haiku` is Claude Haiku 4.5); `best` resolves to the same model as `opus`
+ID format: Anthropic model ID (`claude-opus-5-5`); Bedrock takes an inference profile ID or ARN, Foundry a deployment name, Agent Platform a version name. A `[1m]` suffix requests the 1M context window. Aliases resolve per provider (on Amazon Bedrock `sonnet` is Claude Sonnet 4.5 and `haiku` is Claude Haiku 4.5); `best` resolves to the same model as `opus`
 
 | Model | ID | Aliases |
 |---|---|---|
@@ -29,7 +29,6 @@ ID format: Anthropic model ID (`claude-opus-5-5`); Bedrock takes an inference pr
 | **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5` | `sonnet`, `sonnet[1m]` |
 | **Claude Sonnet 5** ◆ | `claude-sonnet-5` | — |
 | **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6` | `claude-sonnet-4-6[1m]` |
-| **Claude Sonnet 4.5** ◆ | `claude-sonnet-4-5-20250929` | `claude-sonnet-4-5` |
 | **Claude Haiku 5.5** ◆ | `claude-haiku-5-5` | `haiku` |
 | **Claude Haiku 4.5** ◆ | `claude-haiku-4-5-20251001` | `claude-haiku-4-5` |
 
@@ -44,7 +43,7 @@ ID format: Anthropic model ID (`claude-opus-5-5`); Bedrock takes an inference pr
 
 Default: none named; when `model` is unset Codex uses a recommended model for the account (the docs' sample config sets `gpt-6.2-sol`; `gpt-6.2-astra` is recommended for demanding work)
 Select: `--model <id>` / `-m <id>`, `codex exec -m <id>`, `/model`, `model` in `~/.codex/config.toml`; effort via `model_reasoning_effort` (`low`, `medium`, `high`, `xhigh`, `max`, `ultra`, depending on model) or `/model` → More reasoning
-Providers: `openai` (default), `ollama`, `lmstudio`, `amazon-bedrock`; custom providers under `[model_providers.<id>]` must serve the Responses API. GPT-5.5 works only with API-key sign-in
+Providers: `openai` (default), `ollama`, `lmstudio`, `amazon-bedrock`; custom providers under `[model_providers.<id>]` must serve the Responses API
 ID format: bare model ID; the provider is set separately with `model_provider`
 
 | Model | ID | Aliases |
@@ -68,7 +67,7 @@ ID format: bare model ID; the provider is set separately with `model_provider`
 
 Default: `claude-sonnet-5.5` in Copilot CLI; `auto` picks a model automatically (GPT-5.3-Codex is the fallback when nothing else is available)
 Select: `--model <id>`, `COPILOT_MODEL`, `/model`, `model` in `~/.copilot/settings.json`, `model:` in `.agent.md` frontmatter, the model picker in IDEs and on GitHub.com; effort via `--effort` / `--reasoning-effort` or `effortLevel`
-Providers: GitHub-hosted models from OpenAI, Anthropic, Google, Microsoft, Moonshot AI and xAI; BYOK providers via `COPILOT_PROVIDERS_CONFIG` (`~/.copilot/providers.json`). GPT-5.4 nano is only in the Codex extension for VS Code on Copilot Pro+, not in Copilot Chat; Claude Opus 4.8 and Claude Opus 5 were deprecated November 16, 2026 (Claude Opus 4.8 remains available to individual subscribers on annual plans); Kimi K3 and other open-weight models are disabled by default regardless of org policy, and the Claude Fable models need an admin to enable them even after plan approval
+Providers: GitHub-hosted models from OpenAI, Anthropic, Google, Microsoft, Moonshot AI and xAI; BYOK providers via `COPILOT_PROVIDERS_CONFIG` (`~/.copilot/providers.json`). GPT-5.4 nano is only in the Codex extension for VS Code on Copilot Pro+, not in Copilot Chat; Claude Opus 4.8 is selectable only by individual subscribers on annual plans; Kimi K3 and other open-weight models are disabled by default regardless of org policy, and the Claude Fable models need an admin to enable them even after plan approval
 ID format: lowercase ID with dotted versions (`claude-opus-5.5`); IDE pickers show the display name. Run `/model` in the CLI for the full list of IDs
 
 | Model | ID | Aliases |
@@ -196,7 +195,7 @@ ID format: Cursor's own ID per model (`claude-opus-5-5`, `gpt-5.6-sol`, `grok-4.
 
 ## Mistral Vibe — Mistral AI
 
-Default: `zai-glm-5-3` (Z.ai GLM 5.3), one of several built-in models; admin config or experiments can route a different default
+Default: `mistral-large-4-0` (Mistral Large 4) when no model is configured; admin config, experiments or the model catalog can route a different default
 Select: `/model`, `active_model` in `.vibe/config.toml` or `~/.vibe/config.toml`, `VIBE_ACTIVE_MODEL`, `active_model` in an agent profile (`--agent`)
 Providers: Mistral API / la Plateforme (`mistral`), llama.cpp server (`llamacpp`, local); others via `[[providers]]` blocks
 ID format: `active_model` takes the `alias` of a `[[models]]` entry; `name` holds the provider's model ID
@@ -286,12 +285,12 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **DeepSeek-V4.1-Flash** ◆ | `opencode/deepseek-v4.1-flash` | `opencode-go/deepseek-v4.1-flash`, `opencode/deepseek-v4.1-flash-free` |
 | **DeepSeek-V4-Pro** ◆ | `opencode/deepseek-v4-pro` | `opencode-go/deepseek-v4-pro` |
 | **MiniMax-M3** ◆ | `opencode/minimax-m3` | `opencode-go/minimax-m3` |
-| **MiniMax-M3.1-Flash** ◆ | `opencode-go/minimax-m3.1-flash` | `opencode/minimax-m3.1-flash-free` |
+| **MiniMax-M3.1-Flash** ◆ | `opencode-go/minimax-m3.1-flash` | `opencode/minimax-m3.1-flash` |
 | **MiniMax-M2.7** ◆ | `opencode/minimax-m2.7` | — |
 | **GLM-5.3-Flash** ◆ | `opencode/glm-5.3-flash` | `opencode-go/glm-5.3-flash`, `opencode/glm-5.3-flash-free` |
 | **GLM-5.3** ◆ | `opencode/glm-5.3` | `opencode-go/glm-5.3` |
 | **GLM-5.2** ◆ | `opencode/glm-5.2` | `opencode-go/glm-5.2` |
-| **Kimi K3.1 Pro** ◆ | `opencode-go/kimi-k3.1-pro` | — |
+| **Kimi K3.1 Pro** ◆ | `opencode/kimi-k3.1-pro` | `opencode-go/kimi-k3.1-pro` |
 | **Kimi K3** ◆ | `opencode/kimi-k3` | `opencode-go/kimi-k3` |
 | **Kimi K2.7 Code** ◆ | `opencode/kimi-k2.7-code` | `opencode-go/kimi-k2.7-code` |
 | **Kimi K2.6** ◆ | `opencode/kimi-k2.6` | — |
@@ -309,6 +308,8 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **Hy3** ◆ | `opencode-go/hy3` | — |
 | **Step 5 Preview** ◆ | `opencode-go/step-5-preview` | — |
 | **Big Pickle** ◆ | `opencode/big-pickle` | — |
+| **Tidepool Alpha** ◆ | `opencode/tidepool-alpha-free` | — |
+| **Seaglass Alpha** ◆ | `opencode/seaglass-alpha-free` | — |
 | **Beam 1.0** ◆ | `opencode/beam-free` | `opencode-go/beam-free` |
 | **Iceman** ◆ | `opencode/iceman-free` | — |
 | **Iceman Contributor** ◆ | `opencode-go/iceman-contributor-free` | — |
@@ -344,7 +345,7 @@ ID format: `<provider>/<model-id>` with an optional `:<thinking>` suffix (e.g. `
 | **Grok 4.7** ○ | `xai/grok-4.7` | — |
 | **gpt-oss-120b** ○ | `groq/openai/gpt-oss-120b` | `cerebras/gpt-oss-120b` |
 | **DeepSeek-V4-Pro** ◆ | `deepseek/deepseek-v4-pro` | — |
-| **Devstral Medium** ○ | `mistral/devstral-medium-latest` | — |
+| **Mistral Medium 3.5** ○ | `mistral/mistral-medium-latest` | — |
 | **GLM-5.3** ○ | `zai/glm-5.3` | `zai-coding-cn/glm-5.3`, `vercel-ai-gateway/zai/glm-5.3`, `baseten/zai-org/GLM-5.3` |
 | **MiniMax-M3** ○ | `minimax/MiniMax-M3` | `minimax-cn/MiniMax-M3` |
 | **Kimi K3.1 Pro** ○ | `opencode-go/kimi-k3.1-pro` | — |
@@ -352,7 +353,7 @@ ID format: `<provider>/<model-id>` with an optional `:<thinking>` suffix (e.g. `
 | **Kimi K2.7 Code** ○ | `moonshotai/kimi-k2.7-code` | `moonshotai-cn/kimi-k2.7-code`, `opencode/kimi-k2.7-code`, `openrouter/moonshotai/kimi-k2.7-code`, `huggingface/moonshotai/Kimi-K2.7-Code`, `cloudflare-workers-ai/@cf/moonshotai/kimi-k2.7-code`, `cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code` |
 | **Kimi For Coding** ○ | `kimi-coding/kimi-for-coding` | — |
 | **Nemotron 3.5 Super VL** ○ | `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b` | — |
-| **Ring-2.6-1T** ○ | `ant-ling/Ring-2.6-1T` | — |
+| **Ling-3.1-flash** ○ | `ant-ling/Ling-3.1-flash` | — |
 | **Muse Spark 1.3** ○ | `meta/muse-spark-1.3` | — |
 | **Qwen3.8-Max** ○ | `qwen-token-plan-individual/qwen3.8-max` | `qwen-token-plan/qwen3.8-max`, `qwen-token-plan-cn/qwen3.8-max`, `qwen-token-plan-individual-cn/qwen3.8-max` |
 | **MiMo-V2.6-Pro** ○ | `xiaomi/mimo-v2.6-pro` | `xiaomi-token-plan-cn/mimo-v2.6-pro`, `xiaomi-token-plan-ams/mimo-v2.6-pro`, `xiaomi-token-plan-sgp/mimo-v2.6-pro` |
@@ -423,7 +424,7 @@ ID format: `<provider>/<model>` (`openai/gpt-6-astra`, `anthropic/claude-opus-5-
 
 ## Antigravity CLI — Google
 
-Default: Gemini 4 Neon at Medium effort when no model is selected; otherwise plan-dependent (Free and Google AI Plus accounts get only Gemini 3.8 Flash, Claude Sonnet 4.6, Claude Opus 4.6 and gpt-oss-120b)
+Default: Gemini 4 Neon at Medium effort when no model is selected; Free, Google AI Plus and standard Google AI Pro trial accounts default to, and are limited to, Gemini 4 Hydrogen
 Select: `--model <slug>`, `--effort <level>`, `/model`, `/effort`, `model` in `~/.gemini/antigravity-cli/settings.json` (saved by label)
 Providers: Google account (Antigravity plans), Gemini API key (`modelProvider: "gemini"`, extra models via `customModelsConfig`), Gemini Enterprise (ADC)
 ID format: `<model>-<effort>` slugs from `agy models`; display labels such as `Gemini 3.8 Flash (Medium)` also work. Gemini Enterprise documents base IDs plus `--effort`
@@ -433,19 +434,13 @@ ID format: `<model>-<effort>` slugs from `agy models`; display labels such as `G
 | **Gemini 4 Neon** ◆ | `gemini-4-neon-medium` | `gemini-4-neon-low`, `gemini-4-neon-high`, `gemini-4-neon-xhigh`, `gemini-4-neon` |
 | **Gemini 4 Hydrogen** ◆ | `gemini-4-hydrogen-high` | `gemini-4-hydrogen-medium`, `gemini-4-hydrogen-low`, `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen` |
 | **Gemini 4 Carbon** ◆ | `gemini-4-carbon-high` | `gemini-4-carbon-medium`, `gemini-4-carbon-low`, `gemini-4-carbon` |
-| **Gemini 4 Argon** ◆ | `gemini-4-argon-high` | `gemini-4-argon-medium`, `gemini-4-argon-low`, `gemini-4-argon` |
-| **Gemini 3.8 Flash** ◆ | `gemini-3.8-flash-medium` | `gemini-3.8-flash-high`, `gemini-3.8-flash-low`, `gemini-3.8-flash` |
 | **Gemini 3.7 Flash** ◆ | `gemini-3.7-flash-medium` | `gemini-3.7-flash-high`, `gemini-3.7-flash-low`, `gemini-3.7-flash` |
 | **Gemini 3.6 Flash** ◆ | `gemini-3.6-flash-medium` | `gemini-3.6-flash-high`, `gemini-3.6-flash-low`, `gemini-3.6-flash` |
 | **Gemini 3.1 Pro** ◆ | `gemini-3.1-pro-high` | `gemini-3.1-pro-low`, `gemini-3.1-pro-preview` |
 | **Claude Opus 5.5** ◆ | `claude-opus-5-5-medium` | `claude-opus-5-5-low`, `claude-opus-5-5-high`, `claude-opus-5-5-max` |
 | **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5-medium` | `claude-sonnet-5-5-low`, `claude-sonnet-5-5-high`, `claude-sonnet-5-5-max` |
-| **Claude Opus 4.6** ◆ | `claude-opus-4-6-medium` | `claude-opus-4-6-low`, `claude-opus-4-6-high`, `claude-opus-4-6-max` |
-| **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6-medium` | `claude-sonnet-4-6-low`, `claude-sonnet-4-6-high`, `claude-sonnet-4-6-max` |
-| **gpt-oss-120b** ◆ | `gpt-oss-120b-medium` | — |
 | **Orchestrator (Neon)** ◆ | `Orchestrator (Neon)` | — |
 | **Orchestrator (Carbon)** ◆ | `Orchestrator (Carbon)` | — |
-| **Orchestrator (Argon)** ◆ | `Orchestrator (Argon)` | — |
 
 **Sources:**
 [Choose a model](https://antigravity.google/docs/models/) ·
@@ -477,7 +472,7 @@ ID format: short or long names from `auggie models list` (short names look like 
 | **Claude Sonnet 5** ○ | `Claude Sonnet 5` | — |
 | **Claude Sonnet 4.6** ○ | `Claude Sonnet 4.6` | — |
 | **Claude Haiku 5.5** ○ | `Claude Haiku 5.5` | — |
-| **DeepSeek-V4.1-Flash** ○ | `DeepSeek V4.1 Flash` | `DeepSeek V4.1 Flash 1017` |
+| **DeepSeek-V4.1-Flash** ○ | `DeepSeek V4.1 Flash 1017` | `DeepSeek V4.1 Flash` |
 | **Gemini 4 Neon** ○ | `Gemini 4 Neon` | — |
 | **Gemini 4 Argon** ○ | `Gemini 4 Argon` | — |
 | **Gemini 3.8 Flash** ○ | `Gemini 3.8 Flash` | — |
@@ -531,7 +526,7 @@ ID format: `<vendor>/<model>` on the Cline provider, `cline-pass/<model>` on Cli
 | **GLM-5.3** ◆ | `cline-pass/glm-5.3` | — |
 | **GLM-5.3-Flash** ◆ | `cline-pass/glm-5.3-flash` | — |
 | **DeepSeek-V4-Pro** ◆ | `cline-pass/deepseek-v4-pro` | — |
-| **DeepSeek-V4.1-Flash** ◆ | `cline-pass/deepseek-v4.1-flash` | `cline-pass/deepseek-v4.1-flash-1017` |
+| **DeepSeek-V4.1-Flash** ◆ | `cline-pass/deepseek-v4.1-flash-1017` | `cline-pass/deepseek-v4.1-flash` |
 | **MiniMax-M3** ◆ | `cline-pass/minimax-m3` | — |
 | **MiniMax-M3.1-Flash** ◆ | `cline-pass/minimax-m3.1-flash` | — |
 | **Muse Spark 1.3** ◆ | `cline-pass/muse-spark-1.3-contributor` | `cline-free/muse-spark-1.3-contributor` |
@@ -591,12 +586,13 @@ ID format: a `models:` entry pairs `provider:` with `model:`; the ID column show
 ## Devin — Cognition
 
 Default: `normal`, unless a user pins another mode as their default in the agent picker, or an organization admin sets an organization default
-Select: agent selector in the session message box (Lite, Normal, Ultra, Fusion, SWE-2), `devin_mode` in the v3 sessions API, Slack keywords (`!lite`, `!ultra`, `!fusion`, `!swe2`), `/model` before the first message in `devin --cloud`
+Select: agent selector in the session message box (Lite, Normal, Ultra, Fusion, SWE-2.1, SWE-2), `devin_mode` in the v3 sessions API, Slack keywords (`!lite`, `!ultra`, `!fusion`, `!swe2`), `/model` before the first message in `devin --cloud`
 Providers: Cognition-managed; Lite, Normal, Ultra and Fusion are agent modes that pick the underlying models themselves
 
 | Model | ID | Aliases |
 |---|---|---|
-| **SWE-2** ◆ | `swe-2-medium` | `swe-2-high`, `swe-2-max`, `!swe2`, `!swe` |
+| **SWE-2.1** ○ | `swe-2-1-medium` | `swe-2-1-high`, `swe-2-1-low`, `swe-2-1-xhigh`, `swe-2-1-max`, `swe-2-1-ultrafast`, `!swe2`, `!swe` |
+| **SWE-2** ◆ | `swe-2-medium` | `swe-2-high`, `swe-2-max` |
 
 **Sources:**
 [Your first session](https://docs.devin.ai/get-started/first-run) ·
@@ -628,7 +624,6 @@ ID format: bare model ID; BYOK models are `custom:<display-name-with-dashes>-<in
 | **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5` | — |
 | **Claude Sonnet 5** ◆ | `claude-sonnet-5` | — |
 | **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6` | — |
-| **Claude Sonnet 4.5** ◆ | `claude-sonnet-4-5-20250929` | — |
 | **Claude Haiku 5.5** ◆ | `claude-haiku-5-5` | — |
 | **Claude Haiku 4.5** ◆ | `claude-haiku-4-5-20251001` | — |
 | **GPT-6.2 Astra** ◆ | `gpt-6.2-astra` | `gpt-6.2-astra-fast`, `gpt-6.2-astra-ultrafast` |
@@ -676,8 +671,6 @@ ID format: bare model ID; BYOK models are `custom:<display-name-with-dashes>-<in
 | **MiniMax-M3.1-Flash** ◆ | `minimax-m3.1-flash` | — |
 | **MiniMax-M3** ◆ | `minimax-m3` | — |
 | **MiniMax-M2.7** ◆ | `minimax-m2.7` | — |
-| **Kimi K2.5** ◆ | `kimi-k2.5` | — |
-| **GLM-5.1** ◆ | `glm-5.1` | — |
 | **Muse Spark 1.3** ◆ | `muse-spark-1.3` | — |
 | **Muse Spark 1.2** ◆ | `muse-spark-1.2` | — |
 | **Beam 1.0** ◆ | `beam-1.0` | — |
@@ -724,14 +717,13 @@ ID format: Gemini API model IDs, or the aliases `auto`, `pro`, `flash`, `flash-l
 
 ## Goose — Agentic AI Foundation
 
-Default: none; provider and model must be configured (`goose configure` and Desktop onboarding prefill a per-provider default, e.g. `claude-sonnet-4-5` for `anthropic`)
+Default: none; provider and model must be configured (`goose configure` and Desktop onboarding prefill a per-provider default, e.g. a current Claude Sonnet model for `anthropic`)
 Select: `goose configure`, the Models tab in goose Desktop, `GOOSE_PROVIDER` + `GOOSE_MODEL` (environment or `~/.config/goose/config.yaml`), `--provider` / `--model` on `goose run` and `goose review`, `/model [name]` and `/model --provider <name> [model]` in a session; `GOOSE_SUBAGENT_PROVIDER` / `GOOSE_SUBAGENT_MODEL` and recipe `settings.goose_model` for subagents
 Providers: Anthropic, OpenAI, Gemini, GCP Vertex AI, Amazon Bedrock, Azure OpenAI, Azure AI Foundry, ChatGPT Codex (subscription), GitHub Copilot, Databricks, Snowflake, OpenRouter, LiteLLM, Tetrate, xAI, Mistral, Groq, Cerebras, Meta, Z.AI Coding Plan, Ollama, Ollama Cloud, LM Studio, Docker Model Runner, Ramalama, and more; CLI and ACP providers (`cursor-agent`, `claude-acp`, `codex-acp`)
 ID format: provider ID (`GOOSE_PROVIDER`, e.g. `anthropic`, `openai`, `google`, `aws_bedrock`, `gcp_vertex_ai`, `openrouter`, `ollama`) and the provider's own model name (`GOOSE_MODEL`), set separately; the ID column shows the model name with its provider ID in parentheses. Rows below are documented examples and the built-in per-provider defaults
 
 | Model | ID | Aliases |
 |---|---|---|
-| **Claude Sonnet 4.5** ◆ | `claude-sonnet-4-5` (`anthropic`, `snowflake`) | `claude-sonnet-4-5-20250929`, `us.anthropic.claude-sonnet-4-5-20250929-v1:0` (`aws_bedrock`) |
 | **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6` (`anthropic`) | — |
 | **Claude Sonnet 5.5** ○ | `anthropic/claude-sonnet-5.5` (`openrouter`) | — |
 | **GPT-6.1 Sol** ○ | `gpt-6.1-sol` (`openai`) | — |
@@ -887,9 +879,12 @@ ID format: lowercase, hyphenated, dotted version (`claude-opus-4.8`); `kiro-cli 
 
 | Model | ID | Aliases |
 |---|---|---|
+| **GPT-6.2 Astra** ◆ | `GPT-6.2 Astra` | — |
+| **GPT-6 Luna** ◆ | `GPT-6 Luna` | — |
 | **GPT-5.6 Sol** ◆ | `GPT-5.6 Sol` | — |
 | **GPT-5.6 Terra** ○ | `gpt-5.6-terra` | — |
 | **GPT-5.6 Luna** ○ | `gpt-5.6-luna` | — |
+| **Claude Fable 5.2** ◆ | `Claude Fable 5.2` | — |
 | **Claude Fable 5.1** ◆ | `Claude Fable 5.1` | — |
 | **Claude Opus 5.5** ○ | `claude-opus-5.5` | — |
 | **Claude Sonnet 5.5** ◆ | `Claude Sonnet 5.5` | — |
@@ -961,6 +956,7 @@ ID format: LiteLLM `<provider>/<model>`, e.g. `openhands/<model>`, `anthropic/<m
 | **Gemini 3.1 Pro** ○ | `openhands/gemini-3.1-pro` | `openhands/gemini-3.1-pro-preview`, `openrouter/google/gemini-3.1-pro-preview` |
 | **Gemini 3.8 Flash** ○ | `openhands/gemini-3.8-flash` | `openrouter/google/gemini-3.8-flash` |
 | **Gemini 3.7 Flash** ○ | `openhands/gemini-3.7-flash` | `openrouter/google/gemini-3.7-flash` |
+| **Gemini 3.5 Flash** ○ | `gemini/gemini-3.5-flash` | `openrouter/google/gemini-3.5-flash` |
 | **Gemini 3.5 Flash-Lite** ○ | `openhands/gemini-3.5-flash-lite` | `openrouter/google/gemini-3.5-flash-lite` |
 | **Gemini 3.1 Flash-Lite** ○ | `gemini/gemini-3.1-flash-lite` | — |
 | **DeepSeek-V4-Pro** ○ | `openhands/deepseek-v4-pro` | `openrouter/deepseek/deepseek-v4-pro` |
@@ -1006,13 +1002,14 @@ ID format: LiteLLM `<provider>/<model>`, e.g. `openhands/<model>`, `anthropic/<m
 
 ## Devin Desktop — Cognition
 
-Default: `swe-1-6-fast` (an enterprise team default overrides it; the free tier only gets SWE-1.6)
+Default: `swe-2-medium` (an enterprise team default overrides it; the free tier also defaults to SWE-2)
 Select: model picker under the agent input box; the Devin CLI harness it shares takes `devin --model <id>`, `/model <id>` and `agent.model` in `~/.config/devin/config.json`. `adaptive` picks a model per request, `fusion` opens the lead + sidekick picker, and short names `opus`, `sonnet`, `swe`, `codex`, `gpt` and `gemini` resolve to the newest model in that family
 Providers: Cognition-hosted; models from Anthropic, OpenAI, Google, xAI, DeepSeek, Z.ai, Moonshot, NVIDIA, Thinking Machines and Cognition (enterprise admins can restrict them with an allowlist)
 ID format: model UID as listed on the Models page, with effort and speed suffixes (`-low` … `-max`, `-fast` or `-priority`)
 
 | Model | ID | Aliases |
 |---|---|---|
+| **SWE-2.1** ○ | `swe-2-1-medium` | `swe-2-1-high`, `swe-2-1-low`, `swe-2-1-xhigh`, `swe-2-1-max`, `swe-2-1-ultrafast` |
 | **Claude Fable 5.2** ◆ | `claude-fable-5-2-medium` | `claude-fable-5-2-high-fast`, `claude-fable-5-2-high`, `claude-fable-5-2-low-fast`, `claude-fable-5-2-low`, `claude-fable-5-2-max-fast`, `claude-fable-5-2-max`, `claude-fable-5-2-medium-fast`, `claude-fable-5-2-xhigh-fast`, `claude-fable-5-2-xhigh` |
 | **Claude Fable 5.1** ◆ | `claude-fable-5-1-medium` | `claude-fable-5-1-high`, `claude-fable-5-1-low`, `claude-fable-5-1-max`, `claude-fable-5-1-xhigh` |
 | **Claude Fable 5** ◆ | `claude-5-fable-medium` | `claude-5-fable-high`, `claude-5-fable-low`, `claude-5-fable-max`, `claude-5-fable-xhigh` |
@@ -1087,4 +1084,4 @@ ID format: model UID as listed on the Models page, with effort and speed suffixe
 
 ---
 
-*Last verified: 20261123*
+*Last verified: 20261130*
