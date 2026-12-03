@@ -1,6 +1,6 @@
 # Coding Agent Configuration Locations
 
-Instruction files, custom prompts, skills & subagents for CLI / agentic coding tools — November 2026
+Instruction files, custom prompts, skills & subagents for CLI / agentic coding tools — December 2026
 
 Skills follow the [agentskills.io](https://agentskills.io/specification) open standard.
 `.agents/` is the cross-agent convention path.
@@ -109,31 +109,37 @@ Home: `~/.copilot/` · `~/.github/`
 
 ---
 
-## Cursor — Anysphere
+## Grok Build — SpaceX (formerly Cursor, Anysphere)
 
-Home: `.cursor/` (project-centric)
+Home: `.cursor/` (project-centric; Agents Window desktop app, IDE, and the legacy `cursor-agent` CLI) · `~/.grok/` (Terminal UI, the `grok` command; override with `GROK_HOME`)
+
+> **Rebrand:** SpaceX's Anysphere acquisition folded Cursor into the Grok product line as **Grok Build**. The Agents Window (desktop app/IDE) keeps the `.cursor/` paths and config documented below. A separate **Terminal UI** surface runs as the `grok` command with its own `~/.grok/` home, `config.toml`, and `.grok/` project paths, noted inline where it diverges.
 
 | Feature | Project (repo) | Global (user) |
 |---|---|---|
-| **Instructions** ★ | `<repo>/AGENTS.md` — root level and subdirectories; plain-markdown alternative to `.cursor/rules`. Legacy: `.cursorrules` (deprecated but still functional — use `.cursor/rules/`) | User Rules (Customize → Rules) — plain text; always applied. The "Customize" page centrally manages plugins/rules/skills/MCP/subagents/commands/hooks at user/team/workspace scope. `CURSOR_CONFIG_DIR` env var overrides the CLI config dir |
+| **Instructions** ★ | `<repo>/AGENTS.md` — root level and subdirectories; plain-markdown alternative to `.cursor/rules`. Legacy: `.cursorrules` (deprecated but still functional — use `.cursor/rules/`) | User Rules (Customize → Rules) — plain text; always applied. The "Customize" page centrally manages plugins/rules/skills/MCP/subagents/commands/hooks at user/team/workspace scope. `CURSOR_CONFIG_DIR` env var overrides the Agents Window CLI config dir |
 | **Rules** ★ | `.cursor/rules/*.mdc` — YAML frontmatter: `alwaysApply`, `description`, `globs`. 4 modes: Always Apply, Apply Intelligently, Apply to Specific Files, Apply Manually. (`.md` files in this directory are ignored; use `.mdc`.) Subdirectory grouping supported. Rules are not imported standalone from GitHub; package them in a plugin (repo needs a `.cursor-plugin/marketplace.json`) and install via Customize → "From GitHub Repository" (or a team marketplace) | — |
+| **Config (Terminal UI)** ◆ | `.grok/config.toml` — contributes only `[mcp_servers]`, `[plugins]`, and `[permission]`; other sections belong in the user config | `~/.grok/config.toml` or `$GROK_HOME/config.toml` (Windows: `%USERPROFILE%\.grok\config.toml`) — full settings including custom models; `grok inspect` shows what loaded |
 | **Commands** ◆ | `.cursor/commands/*.md` — invoke via `/`; filename becomes command name. `/migrate-to-skills` converts "Apply Intelligently" rules and slash commands into skills | `~/.cursor/commands/*.md` — user-global, all projects |
-| **Skills** ◆ | `.cursor/skills/*/SKILL.md`, `.agents/skills/*/SKILL.md` — primary; `.claude/skills/*/SKILL.md`, `.codex/skills/*/SKILL.md` — compat ² — agentskills.io; loaded on demand. SKILL.md: `paths` field scopes activation by glob (`globs` is a legacy alias) | `~/.cursor/skills/*/SKILL.md`, `~/.agents/skills/*/SKILL.md` — primary; `~/.claude/skills/*/SKILL.md`, `~/.codex/skills/*/SKILL.md` — compat ² |
-| **Subagents** ◆ | Markdown+YAML files in `.cursor/agents/` (project primary); compat: `.claude/agents/`, and `.grok/agents/` (Grok compat, only when "Include Third-Party Plugins, Skills, and Other Configs" is enabled); `.cursor/` takes precedence over `.claude/` or `.grok/` on name conflict. Fields: `name`, `description`, `model` (default `inherit`), `readonly`, `is_background`. Background agents write output to `~/.cursor/subagents/`. `.cursor/worktrees.json` — setup commands; searched in worktree path first, then project root. The CLI and hosted Cloud Agents don't read user-level (home-folder) subagents, so commit project subagents | `~/.cursor/agents/*.md` — user-level, editor only; compat: `~/.claude/agents/`, `~/.grok/agents/` (editor only, gated the same way) |
-| **Hooks** ◆ | `.cursor/hooks.json`; hook scripts in `.cursor/hooks/` — camelCase event names: `preToolUse`/`postToolUse`/`postToolUseFailure`/`beforeShellExecution`/`afterShellExecution`/`beforeMCPExecution`/`afterMCPExecution`/`beforeReadFile`/`afterFileEdit`/`beforeSubmitPrompt`/`afterAgentResponse`/`afterAgentThought`/`preCompact`/`stop`/`sessionStart`/`sessionEnd`/`subagentStart`/`subagentStop`, plus Tab inline-completion hooks `beforeTabFileRead`/`afterTabFileEdit` and app-lifecycle hook `workspaceOpen` (same config files); `loop_limit` defaults to 5; `failClosed` boolean (default `false`) blocks action on hook failure; supports `type: "prompt"` (LLM-evaluated condition); not identical to Claude Code's hooks format. Priority: Enterprise → Team → Project → User | `~/.cursor/hooks.json`; hook scripts in `~/.cursor/hooks/`; Enterprise: `/Library/Application Support/Cursor/hooks.json` (macOS) · `/etc/cursor/hooks.json` (Linux) · `C:\ProgramData\Cursor\hooks.json` (Windows) |
-| **MCP** ◆ | `.cursor/mcp.json` — `mcpServers` key; supports local, remote, remote+OAuth | `~/.cursor/mcp.json` |
-| **Team Rules** ◆ | *(same)* | Managed from Cursor dashboard (Team/Enterprise); pushed to members. Precedence: Team → Project → User |
+| **Skills** ◆ | `.cursor/skills/*/SKILL.md`, `.agents/skills/*/SKILL.md` — primary (Agents Window); `.claude/skills/*/SKILL.md`, `.codex/skills/*/SKILL.md` — compat ² — agentskills.io; loaded on demand. SKILL.md: `paths` field scopes activation by glob (`globs` is a legacy alias). Terminal UI: `.grok/skills/*/SKILL.md`, plugin-provided skills, and paths added via `[skills] paths` in `config.toml` | `~/.cursor/skills/*/SKILL.md`, `~/.agents/skills/*/SKILL.md` — primary; `~/.claude/skills/*/SKILL.md`, `~/.codex/skills/*/SKILL.md` — compat ². Terminal UI: `~/.grok/skills/*/SKILL.md`, `~/.agents/skills/*/SKILL.md` (the one path both surfaces read). Only `~/.cursor/skills/` syncs to Cloud Agents |
+| **Subagents** ◆ | Markdown+YAML files in `.cursor/agents/` (primary; read by the Agents Window, the legacy `cursor-agent` CLI, and Cloud Agents); compat: `.claude/agents/`, and `.grok/agents/` (read by the Terminal UI's `grok` command; for Agents Window, only loaded when "Include Third-Party Plugins, Skills, and Other Configs" is enabled); `.cursor/` takes precedence over `.claude/` or `.grok/` on name conflict. Fields: `name`, `description`, `model` (default `inherit`), `readonly`, `is_background`. Background agents write output to `~/.cursor/subagents/`. `.cursor/worktrees.json` — setup commands, read by the Agents Window, IDE, and Terminal UI alike; searched in the worktree path first, then the project root. The legacy `cursor-agent` CLI and hosted Cloud Agents don't read user-level (home-folder) subagents, so commit project subagents | `~/.cursor/agents/*.md` — Agents Window, all projects, and self-hosted workers (from the worker's home folder); compat: `~/.claude/agents/`, `~/.grok/agents/` (Agents Window only, gated the same way). Terminal UI: `~/.grok/agents/` |
+| **Hooks** ◆ | `.cursor/hooks.json`; hook scripts in `.cursor/hooks/` — camelCase event names: `preToolUse`/`postToolUse`/`postToolUseFailure`/`beforeShellExecution`/`afterShellExecution`/`beforeMCPExecution`/`afterMCPExecution`/`beforeReadFile`/`afterFileEdit`/`beforeSubmitPrompt`/`afterAgentResponse`/`afterAgentThought`/`preCompact`/`stop`/`sessionStart`/`sessionEnd`/`subagentStart`/`subagentStop`, plus Tab inline-completion hooks `beforeTabFileRead`/`afterTabFileEdit` and app-lifecycle hook `workspaceOpen` (same config files); `loop_limit` defaults to 5 (applies to `stop`/`subagentStop`); `failClosed` boolean (default `false`) blocks action on hook failure; supports `type: "prompt"` (LLM-evaluated condition, unsupported in cloud agents); not identical to Claude Code's hooks format. Priority: Enterprise → Team → Project → User, then plugin hooks; responses merge, `deny` beats `ask` beats `allow`. Terminal UI uses separate JSON files under `.grok/hooks/`, not interchangeable with Agents Window hooks | `~/.cursor/hooks.json`; hook scripts in `~/.cursor/hooks/`; Enterprise: `/Library/Application Support/Cursor/hooks.json` (macOS) · `/etc/cursor/hooks.json` (Linux) · `C:\ProgramData\Cursor\hooks.json` (Windows). Terminal UI: `~/.grok/hooks/` |
+| **MCP** ◆ | `.cursor/mcp.json` — `mcpServers` key; supports local, remote, remote+OAuth; also read by the Terminal UI, which otherwise defines servers under `[mcp_servers]` in `.grok/config.toml` | `~/.cursor/mcp.json`; not read by hosted Cloud Agents, which use servers configured at cursor.com/agents instead. Terminal UI: `[mcp_servers]` in `~/.grok/config.toml` |
+| **Team Rules** ◆ | *(same)* | Managed from the Grok Dashboard (Team/Enterprise); pushed to members. Precedence: Team → Project → User |
 
 **Sources:**
-[Cursor docs home](https://cursor.com/docs) ·
-[Rules](https://cursor.com/docs/rules) ·
-[Agent skills](https://cursor.com/docs/context/skills) ·
-[Hooks](https://cursor.com/docs/hooks) ·
-[MCP](https://cursor.com/docs/mcp) ·
-[Worktrees](https://cursor.com/docs/configuration/worktrees) ·
-[Subagents](https://cursor.com/docs/subagents) ·
-[Best practices (rules + skills)](https://cursor.com/blog/agent-best-practices) ·
-[Changelog 2.4 (subagents, skills)](https://cursor.com/changelog/2-4)
+[Grok Build docs (Agents Window)](https://docs.grok.com/build/agents-window) ·
+[Rules](https://docs.grok.com/build/agents-window/rules) ·
+[Agent skills](https://docs.grok.com/build/agents-window/skills) ·
+[Hooks](https://docs.grok.com/build/agents-window/hooks) ·
+[MCP](https://docs.grok.com/build/agents-window/mcp) ·
+[Worktrees](https://docs.grok.com/build/agents-window/configuration/worktrees) ·
+[Subagents](https://docs.grok.com/build/agents-window/subagents) ·
+[Terminal UI overview](https://docs.grok.com/build/overview) ·
+[Terminal UI settings reference](https://docs.grok.com/build/settings/reference) ·
+[Terminal UI skills, plugins & marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) ·
+[Terminal UI MCP servers](https://docs.grok.com/build/features/mcp-servers) ·
+[Terminal UI worktrees](https://docs.grok.com/build/features/worktrees)
 
 ---
 
@@ -141,24 +147,26 @@ Home: `.cursor/` (project-centric)
 
 Home: `~/.vibe/` (`$VIBE_HOME`)
 
-> **Note:** Config paths below apply to the current CLI. `VIBE_CLI` env var selects the CLI implementation (Rust default; the Python TUI is an opt-out fallback). `session_logging.generate_titles` (default on) controls auto-generated session titles. Other config.toml keys: `vision_model`, `[utility_models]`. `~/.vibe/.env` is created with `0600` permissions.
+> **Note:** The CLI is Python-based (3.12+, installed via `uv`) and opens a Textual terminal interface from the project root. `session_logging.generate_titles` (default on) controls auto-generated session titles. Other config.toml keys: `vision_model`, `[utility_models]`. `~/.vibe/.env` is created with `0600` permissions. Custom Python tools under `~/.vibe/tools/` or `.vibe/tools/` no longer load; convert them to skills instead.
 
 | Feature | Project (repo) | Global (user) |
 |---|---|---|
-| **Instructions** ◆ | `<repo>/AGENTS.md` — starting from cwd, walks up parent directories within trusted folders only; loads the first file found | `~/.vibe/AGENTS.md` (or `$VIBE_HOME/AGENTS.md`) — user-level instruction file; loaded alongside the project file (up to two `AGENTS.md` files total) |
-| **Config** ◆ | `.vibe/config.toml` — closest one found walking up from the working directory (not past `$HOME`); loads only when the folder is trusted; merges with and overrides matching keys from the user config | `~/.vibe/config.toml` — fills in keys the project config leaves unset. Precedence, highest first: admin config, active agent settings, CLI flags/`/config` session changes, `VIBE_<KEY>` env vars, project config, user config |
+| **Instructions** ◆ | `<repo>/AGENTS.md` — every `AGENTS.md` from cwd up to the trusted folder's root loads together; the file closest to cwd wins on conflicting instructions. Subdirectory `AGENTS.md` files load lazily when the CLI reads a file there. Nothing project-level loads outside a trusted folder | `~/.vibe/AGENTS.md` (or `$VIBE_HOME/AGENTS.md`) — user-level instruction file; loads even in an untrusted folder, alongside any project-level files that are trusted |
+| **Config** ◆ | `.vibe/config.toml` — closest one found walking up from the working directory (not past `$HOME`); loads only when the folder is trusted; merges with and overrides matching keys from the user config | `~/.vibe/config.toml` — fills in keys the project config leaves unset. Precedence, highest first: admin config, active approval policy, active agent settings, CLI flags/`/config` session changes, `VIBE_<KEY>` env vars, project config, user config |
 | **System prompts** ◆ | `.vibe/prompts/*.md` | `~/.vibe/prompts/*.md` — set `system_prompt_id` in config.toml; `compaction_prompt_id` selects custom compaction prompts resolved from `~/.vibe/prompts/` or `.vibe/prompts/` |
 | **Skills** ◆ | `.vibe/skills/*/SKILL.md`, **`.agents/skills/*/SKILL.md`** (trusted folders only) | `~/.vibe/skills/*/SKILL.md`, `~/.agents/skills/*/SKILL.md` — agentskills.io; invoke via `/`. Custom paths via `skill_paths` in config.toml, plus `enabled_skills`/`disabled_skills` (exact names, globs, or `re:`-prefixed regex). Discovery order: `skill_paths` → project (`.vibe/skills/`, `.agents/skills/`) → user (`~/.vibe/skills/`, `~/.agents/skills/`). Plugin-bundled skills get a namespace prefix such as `/vibe:skill-creator` |
-| **Agents** ◆ | `.vibe/agents/*.toml` — subagents: `agent_type = "subagent"`; user-facing selectable agents: `agent_type = "agent"` (default). `vibe --agent <name>` or `Shift+Tab` selects an agent | `~/.vibe/agents/*.toml` — `display_name`, `safety` (`safe`/`neutral`/`destructive`/`smart`/`yolo`; sets the input border color, display-only — `yolo` agents are hidden unless `enable_auto_approve` is `true`), `enabled_tools`/`disabled_tools` (a subagent can't exceed its parent's permissions) |
+| **Agents** ◆ | `.vibe/agents/*.toml` — subagents: `agent_type = "subagent"`; user-facing selectable agents: `agent_type = "agent"` (default), chosen with `vibe --agent <name>` or `/agent <name>`. Agent files can't set approval behavior: `safety`, `bypass_tool_permissions`, `permission = "always"`, and tool allowlists are rejected as config issues there; use the separate approval-policy system instead. `enabled_tools`/`disabled_tools` restrict a subagent to named built-in tools only (no MCP, connector, or plugin tools) | `~/.vibe/agents/*.toml` — `display_name`; only a user-level agent file may override the active approval policy (e.g. an `ask.toml`) — the same file in a project's `.vibe/agents/` is ignored for that purpose and reported as a config issue |
+| **Approval policy** ◆ | — | `default_approval_policy` in `config.toml`: `ask`, `accept-edits` (default, auto-approves file edits but still asks for shell commands and other sensitive tools), `smart-approve` (classifier approves calls it judges safe), `auto-approve` (no prompts, including shell commands). Change per session with `--approval-policy <name>`, `--auto-approve`/`--yolo`, or `Shift+Tab` in interactive mode. `enable_auto_approve = false` (admin) makes Vibe ignore `--auto-approve`/`--yolo`. Per-tool: `[tools.<name>]` `permission = "always"\|"ask"\|"never"`, plus `enabled_tools`/`disabled_tools`, bash `allowlist`/`denylist`, `outside_workdir = "ask"\|"deny"`. The input box's top border names the active policy, and the agent name when it isn't `default` |
 | **API keys** ◆ | — | `~/.vibe/.env` — auto-loaded; env vars (e.g. `MISTRAL_API_KEY`) take precedence |
-| **Hooks** ◆ | `.vibe/hooks.toml` — checked before `~/.vibe/hooks.toml` (trusted folders only); same hook name in both, project wins | `~/.vibe/hooks.toml` — events `post_agent` (after an assistant turn), `pre_tool`/`post_tool` (tool-call hooks, can deny calls or rewrite tool inputs); hooks load unconditionally when declared |
-| **Trust / misc** ◆ | — | `~/.vibe/trusted_folders.toml` — trust management (e.g. `trusted = ["~/projects", ...]`); `--trust` CLI flag grants session-only (non-persistent) trust. `~/.vibe/tools/` — custom tools. `~/.vibe/logs/` — session logs (○ sources disagree: official docs list only `logs/`; community/reverse-engineered sources variously claim a sibling `~/.vibe/sessions/` dir or `~/.vibe/logs/session(s)/`, configurable via `[session_logging] save_dir` — unresolved) |
+| **Hooks** ◆ | `.vibe/hooks.toml` — loads first, only when the folder is trusted; a hook `name` shared with `~/.vibe/hooks.toml` wins over the user-level entry | `~/.vibe/hooks.toml` — loads regardless of trust. `type` values: `pre_tool`, `post_tool`, `pre_agent`, `pre_llm`, `post_llm`, `post_agent`, `notification`, `session_start`, `session_end`. Per event, hooks run in order: project `hooks.toml`, project plugins, user `hooks.toml`, user plugins. Subagents inherit the parent's hook configuration |
+| **Trust / misc** ◆ | — | `~/.vibe/trusted_folders.toml` — trust management (e.g. `trusted = ["~/projects", ...]`); `--trust` CLI flag grants session-only (non-persistent) trust. `~/.vibe/logs/` — session logs (○ sources disagree: official docs list only `logs/`; community/reverse-engineered sources variously claim a sibling `~/.vibe/sessions/` dir or `~/.vibe/logs/session(s)/`, configurable via `[session_logging] save_dir` — unresolved) |
 
 **Sources:**
 [Configuration](https://docs.mistral.ai/vibe/code/cli/configuration) ·
 [Agents](https://docs.mistral.ai/vibe/code/cli/agents) ·
 [Skills reference](https://docs.mistral.ai/vibe/code/cli/skills) ·
 [Hooks](https://docs.mistral.ai/vibe/code/cli/hooks) ·
+[Safety, approvals, and permissions](https://docs.mistral.ai/vibe/code/safety-approvals-permissions) ·
 [GitHub: mistralai/mistral-vibe](https://github.com/mistralai/mistral-vibe) ·
 [PyPI: mistral-vibe](https://pypi.org/project/mistral-vibe/) ·
 [Vibe 2.0 announcement](https://mistral.ai/news/mistral-vibe-2-0) ·
@@ -300,6 +308,8 @@ Home: `~/.gemini/antigravity-cli/` (CLI state) · `~/.gemini/config/` (shared wi
 
 Home: `~/.augment/` · CLI command: `auggie`
 
+> **Ownership:** Harness has agreed to acquire select Augment Code assets — Cosmos, the Auggie CLI, and the Code Context Engine. At the time of writing, `docs.augmentcode.com` and the `auggie` CLI configuration below are unchanged and still live under the Augment domain.
+
 | Feature | Project (repo) | Global (user) |
 |---|---|---|
 | **Instructions / rules** ◆ | Load order: `--rule <file-or-dir>` flag (repeatable, always applies in addition to discovery), then `.augment/rules/**/*.md` and `.mdc` (workspace root only, searched recursively), then `AGENTS.md` if present in a directory else `CLAUDE.md` — discovered hierarchically from the edited file's directory up to the workspace root (sibling directories aren't loaded), then `.augment-guidelines`. `--no-rules` disables discovery; `/rules` shows what loaded. Rule frontmatter `type`: `always_apply` (default), `agent_requested` (needs `description`), `manual` (referenced as `$rule-name` in a message; subfolder rules use the folder path like `$frontend/react`, names with spaces are quoted) | `~/.augment/rules/**/*.md` and `.mdc`, always treated as `always_apply` (frontmatter ignored); IDE: `~/.augment/user-guidelines.md` (VS Code only). Limits: user guidelines 24,576 characters, workspace guidelines plus rules 49,512 |
@@ -333,9 +343,9 @@ Home: `~/.cline/` (CLI/SDK/Kanban; IDE integrations also use platform storage)
 |---|---|---|
 | **Instructions / rules** ◆ | `.cline/rules/` and `.clinerules/` (both searched; the VS Code Rules panel creates new workspace rules in `.clinerules/`); also reads `AGENTS.md`, `.cursorrules`, and `.windsurfrules`. Conditional rules use `paths:` YAML frontmatter. Workspace rules win over global on conflict | Default: `~/Documents/Cline/Rules` (macOS/Linux/WSL) or `Documents\Cline\Rules` (Windows, including under OneDrive-redirected Documents); also searches `~/.cline/rules` and `~/Cline/Rules`. `~/.agents/AGENTS.md` provides cross-tool global instructions |
 | **Settings** ◆ | Project behavior is stored in `.cline/` subdirectories; secrets stay in global provider settings | `~/.cline/data/settings/providers.json`, `global-settings.json`, and `cline_mcp_settings.json`; `CLINE_DATA_DIR` replaces `~/.cline/data/`; `CLINE_DIR` (or `--config`) replaces the whole `~/.cline/` directory |
-| **Skills** ◆ | `.cline/skills/*/SKILL.md` (recommended), `.clinerules/skills/`, `.claude/skills/`; progressive disclosure; always on, with per-skill toggles | `~/.cline/skills/*/SKILL.md`; a global skill takes precedence over a project skill with the same name |
-| **Agents** ○ | Custom agent profiles reported as YAML files in `.cline/agents/`, loaded as `subagent_<name>` tools when `enableSpawnAgent` is on — unconfirmed in official docs. Built-in subagents (CLI and Desktop only, not VS Code/JetBrains) are read-only research agents enabled by default in Act and Plan modes; disable by turning off the `spawn_agent` tool | `~/.cline/agents/` (community-reported, unconfirmed) |
-| **Hooks** ○ | Official docs route hooks through SDK plugins: a plugin's `hooks` object defines JS functions for lifecycle points `beforeRun`, `afterRun`, `beforeModel`, `afterModel`, `beforeTool`, `afterTool`, and `onEvent`; `hookErrorMode` (`"ignore"` default, or `"throw"`) controls failure handling, each call has a 3s timeout, and 5 consecutive failures mark the plugin `failed`. Community sources also report file-based project hooks at `.clinerules/hooks/` (extensionless executable on macOS/Linux, `HookName.ps1` on Windows, JSON over stdin/stdout) — unconfirmed in current official docs | Community sources report a global `~/Documents/Cline/Hooks/` path and a `CLINE_HOOKS_DIR` env var for an extra hooks directory — unconfirmed in current official docs |
+| **Skills** ◆ | `.cline/skills/*/SKILL.md` (recommended), `.clinerules/skills/`, `.claude/skills/`; progressive disclosure — only each skill's name and description (~100 tokens) stay in context; the full `SKILL.md` loads on a matching request or an explicit slash-command invocation. Enabled by default when discovered, with a per-skill enable/disable toggle | `~/.cline/skills/*/SKILL.md` (Windows: `C:\Users\<user>\.cline\skills\`); a global skill takes precedence over a project skill with the same name |
+| **Agents** ○ | Custom agent profiles reported as YAML files in `.cline/agents/`, loaded as `subagent_<name>` tools when `enableSpawnAgent` is on — unconfirmed in official docs. Built-in subagents (CLI and Desktop only, not VS Code/JetBrains) are enabled by default in Act and Plan modes; not strictly read-only — Act mode lets them edit files and run commands, and Plan mode withholds file-editing tools but still allows shell commands, some of which (e.g. `python -c`) can write files. Disable by turning off the `spawn_agent` tool in Settings → Tools (CLI) or Customize → Tools (Desktop) | `~/.cline/agents/` (community-reported, unconfirmed) |
+| **Hooks** ○ | Official docs route hooks through SDK plugins: a plugin's `hooks` object defines JS functions for lifecycle points `beforeRun`, `afterRun`, `beforeModel`, `afterModel`, `beforeTool`, `afterTool`, and `onEvent`; `hookErrorMode` (`"ignore"` default, or `"throw"`) controls failure handling, each call has a 3s timeout, a failing hook marks the plugin `degraded`, and 5 consecutive failures mark it `failed` (turned off for sessions using it until reloaded or its source changes). Community sources also report file-based project hooks at `.clinerules/hooks/` (extensionless executable on macOS/Linux, `HookName.ps1` on Windows, JSON over stdin/stdout) — unconfirmed in current official docs | Community sources report a global `~/Documents/Cline/Hooks/` path and a `CLINE_HOOKS_DIR` env var for an extra hooks directory — unconfirmed in current official docs |
 | **Workflows / plugins** ◆ | `<project>/.cline/plugins/` — project-scoped plugins, that project only | `~/.cline/plugins/` — global plugins for all sessions, with installer-managed subdirectories `_installed/npm/`, `_installed/git/`, `_installed/remote/`, `_installed/local/`; `cline plugin install` accepts file URLs, npm packages, git repos, or local paths. A plugin is a `.ts`/`.js` module exporting an `AgentPlugin`, discovered via a `cline.plugins` field in `package.json` or auto-scanned when that field is absent. A `~/.cline/workflows/` directory is reported by some sources but unconfirmed in current official docs |
 | **MCP** ◆ | Managed through Cline settings; no separate committed project MCP filename documented | `~/.cline/data/settings/cline_mcp_settings.json` (honors `CLINE_DATA_DIR`; overridable via `CLINE_MCP_SETTINGS_PATH` env var). The CLI MCP doc's `~/.cline/mcp.json` is not a real path |
 
@@ -504,7 +514,7 @@ Home: `~/.junie/` · IDE plugin and Junie CLI share these paths unless noted
 | **Instructions** ◆ | In order: `.junie/AGENTS.md`; root `AGENTS.md` combined with `.junie/playbook.md` and `.junie/rules/*.md`; legacy `.junie/guidelines.md` or `.junie/guidelines/` (still supported). `JUNIE_GUIDELINES_FILENAME`, `--guidelines-filename` or the `guidelines-location` config key overrides the path | `~/.junie/AGENTS.md` (Windows `%USERPROFILE%\.junie\AGENTS.md`). Project beats global on conflict; identical content is deduplicated |
 | **Settings** ◆ | `.junie/config.json`. Precedence: CLI flags, trusted project config, user config. An untrusted project loads no project config, MCP, skills, commands, agents, hooks or guidelines. IDE settings live under Settings \| Tools \| Junie, with no documented file | `~/.junie/config.json`; extra files via `--config-location` or `JUNIE_CONFIG_LOCATION`. Keys include `model`, `effort`, `provider`, `brave`, `byok`, `hooks`, `auto-update`, `guidelines-location` and `*-locations` keys for mcp, skill, command, agent and model. Trust markers: `~/.junie/trust` |
 | **Skills** ◆ | `.junie/skills/<name>/SKILL.md` and `.agents/skills/` (trusted projects only); frontmatter `name` required, `description` optional; optional `scripts/`, `templates/`, `checklists/`. Project wins over user on a name clash | `~/.junie/skills/<name>/` and `~/.agents/skills/`. The CLI offers to import `.cursor/`, `.claude/` and `.codex/` skills |
-| **Subagents** ◆ | CLI: `.junie/agents/*.md` and `.agents/*.md` — all frontmatter fields optional: `description` (falls back to the body's first paragraph, truncated to 1,024 chars), `name` (defaults to filename), `tools`, `disallowedTools`, `mcpServers`, `model`, `permissionMode`, `reasoningLevel` (`low`/`medium`/`high`; `effort` is an alias and takes precedence if both set), `maxTurns`, `skills`, `allowPromptArgument` (exposes a `$prompt` argument). IDE support not documented | `~/.junie/agents/` and `~/.agents/` |
+| **Subagents** ◆ | CLI: `.junie/agents/*.md` and `.agents/*.md` — all frontmatter fields optional: `description` (falls back to the body's first paragraph, truncated to 1,024 chars), `name` (defaults to filename), `tools`, `disallowedTools`, `mcpServers`, `model`, `permissionMode`, `reasoningLevel` (`low`/`medium`/`high`, though supported values vary by model; `effort` is an alias and takes precedence if both set), `maxTurns`, `skills` (read but not currently applied), `allowPromptArgument` (exposes a `$prompt` argument). Markdown files in these directories and their immediate subdirectories count as subagents, except files under a `skills/` subdirectory. IDE support not documented | `~/.junie/agents/` and `~/.agents/` |
 | **Commands** ◆ | CLI: `.junie/commands/<name>.md` — `description` frontmatter, `$arg` placeholders, called as `/explain file=x`. IDE not documented | `~/.junie/commands/<name>.md` |
 | **Hooks** ◆ | `hooks` key in `config.json` runs shell commands on lifecycle events such as `SessionStart` (with `matcher` and a `command` type). Hooks in the project's default config file are ignored for safety | Put hooks in `~/.junie/config.json` or pass a file with `--config-location`. Extensions can bundle hooks |
 | **MCP** ◆ | `.junie/mcp/mcp.json` — top-level `mcpServers`; local servers use `command`, `args`, `env`; remote servers use `url`, `headers`. Extra paths via `--mcp-location` | `~/.junie/mcp/mcp.json`; the IDE writes servers added in Settings \| Tools \| Junie \| MCP Settings here |
@@ -525,9 +535,11 @@ Home: `~/.junie/` · IDE plugin and Junie CLI share these paths unless noted
 
 ---
 
-## Kilo Code — Kilo
+## Kilo Code — Anaconda
 
 Home: `~/.config/kilo/` · the VS Code extension and the CLI share these paths
+
+> **Ownership:** Anaconda acquired Kilo Code; Anaconda's announcement states existing products, plans, and support continue unchanged for current users, and Anaconda takes over stewardship of Kilo's GitHub organization and community.
 
 | Feature | Project (repo) | Global (user) |
 |---|---|---|
@@ -560,7 +572,7 @@ Home: `~/.kiro/` (override via `KIRO_HOME`)
 | Feature | Project (repo) | Global (user) |
 |---|---|---|
 | **Instructions / steering** ◆ | `.kiro/steering/*.md`; `AGENTS.md` is discovered anywhere in the workspace tree, not just root; steering modes set via frontmatter are `always` (default), `fileMatch` (needs `fileMatchPattern`), `manual` (`#filename` or slash command), and `auto` (needs `description` and `name`) — only Kiro CLI V3 supports all four, V1/V2 auto-load only `always` files | `~/.kiro/steering/*.md` — IDE and CLI only, not Web (the cloud sandbox can't read it; upload personal steering via Configuration Sync instead); global `AGENTS.md` is supported there; workspace steering wins over global on conflict. Teams can distribute files here via MDM/Group Policy |
-| **Settings** ◆ | Project configuration is stored under `.kiro/`; no project `cli.json` documented | `~/.kiro/settings/cli.json` |
+| **Settings** ◆ | Project configuration is stored under `.kiro/`; no project `cli.json` documented. Sandbox: `.kiro/settings/sandbox.json` | `~/.kiro/settings/cli.json`; sandbox: `~/.kiro/settings/sandbox.json`; permissions: `~/.kiro/settings/permissions.yaml`, with per-project permissions stored outside the repo at `~/.kiro/workspace-roots/<hash>/permissions.yaml` |
 | **Skills** ◆ | `.kiro/skills/*/SKILL.md` — IDE, CLI, Web, and Mobile; workspace skill wins on name conflict; Agent Skills standard | `~/.kiro/skills/*/SKILL.md` — IDE only, not CLI/Web/Mobile |
 | **Custom agents** ◆ | `.kiro/agents/`; agent configuration can embed MCP servers, hooks, tools, permissions, and steering resources | `~/.kiro/agents/` |
 | **Prompts** ◆ | `.kiro/prompts/`; project prompts override global prompts | `~/.kiro/prompts/` |
@@ -583,6 +595,8 @@ Home: `~/.kiro/` (override via `KIRO_HOME`)
 ## OpenHands — OpenHands / All Hands AI
 
 Home: `~/.openhands/` for local state; cloud settings are managed in the UI
+
+> **Status:** The OpenHands CLI and the legacy local GUI (`openhands serve`) are no longer actively maintained. **Agent Canvas** — installable via npm, npx, or Docker, with a preview desktop app — is the maintained local product; it can also drive other agents (Claude Code, Codex, Gemini CLI) through the Agent Client Protocol. Repository-level customization (`.openhands/setup.sh`, `.openhands/hooks.json`) and the skill paths below remain current and apply across surfaces.
 
 | Feature | Project (repo) | Global (user) |
 |---|---|---|
@@ -608,7 +622,7 @@ Home: `~/.openhands/` for local state; cloud settings are managed in the UI
 
 Home: `~/.devin/` and `~/.config/devin/` (Devin Local, current) · `~/.codeium/windsurf/` (legacy Cascade paths, project-level fallback only)
 
-> **Local agent:** The default local agent, **Devin Local**, reads the `.devin/` and `~/.devin/`/`~/.config/devin/` paths. Project-level configuration still falls back to the legacy `.windsurf/` paths when a workspace hasn't migrated. The legacy Cascade agent can be turned off entirely with an "Enable Cascade" admin control but isn't described as retired.
+> **Local agent:** **Devin Local** is the default local agent, and in the Desktop app's agent selector now the only one offered; it reads the `.devin/` and `~/.devin/`/`~/.config/devin/` paths, inherits existing Windsurf settings, and runs the same architecture as Devin CLI. Project-level configuration still falls back to the legacy `.windsurf/` paths when a workspace hasn't migrated. The "Enable Cascade" admin control now has three scopes — enabled everywhere, JetBrains plugin only, or disabled — so Cascade (and its own admin-managed autonomy-level and MCP settings) survives mainly in the JetBrains plugin.
 
 | Feature | Project (repo) | Global (user) |
 |---|---|---|
@@ -636,7 +650,7 @@ Home: `~/.devin/` and `~/.config/devin/` (Devin Local, current) · `~/.codeium/w
 
 ¹ VS 2026 and VS Code discover `.github/skills/`, `.claude/skills/`, and `.agents/skills/` at project scope; Copilot CLI discovers the same three project paths. User-scope: VS Code and VS 2026 discover `~/.copilot/skills/`, `~/.claude/skills/`, and `~/.agents/skills/`; Copilot CLI discovers only `~/.copilot/skills/` and `~/.agents/skills/` (not `~/.claude/skills/`). See [VS 2026 April update](https://github.blog/changelog/2026-04-30-github-copilot-in-visual-studio-april-update/).
 
-² Cursor's official docs now label `.claude/skills/`, `~/.claude/skills/`, `.codex/skills/`, and `~/.codex/skills/` as legacy backward-compatibility paths. Primary locations are `.cursor/skills/` and `.agents/skills/` (project) and `~/.cursor/skills/` and `~/.agents/skills/` (user). See [Cursor agent skills docs](https://cursor.com/docs/context/skills).
+² Grok Build's (formerly Cursor's) official docs label `.claude/skills/`, `~/.claude/skills/`, `.codex/skills/`, and `~/.codex/skills/` as legacy backward-compatibility paths for the Agents Window. Primary locations are `.cursor/skills/` and `.agents/skills/` (project) and `~/.cursor/skills/` and `~/.agents/skills/` (user). See [Grok Build agent skills docs](https://docs.grok.com/build/agents-window/skills).
 
 ³ OpenCode Claude compat can be disabled granularly: `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1` (disables `~/.claude/CLAUDE.md` fallback), `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` (disables `.claude/skills/` discovery), `OPENCODE_DISABLE_CLAUDE_CODE=1` (all `.claude/` support). See [OpenCode rules docs](https://opencode.ai/docs/rules/).
 
@@ -644,16 +658,16 @@ Home: `~/.devin/` and `~/.config/devin/` (Devin Local, current) · `~/.codeium/w
 
 ### Cross-agent standards
 
-- **`.agents/skills/`** — The cross-agent convention from the [agentskills.io client implementation guide](https://agentskills.io/client-implementation/adding-skills-support), described there as "a widely-adopted convention for cross-client skill sharing" that makes skills "automatically visible" across compliant clients. The guide instructs all compliant clients to scan both their own native directory and `.agents/skills/`. Scanned by Codex, Copilot, OpenCode, Gemini CLI, Antigravity CLI, Cursor, Vibe, Pi, Amp, Factory, Junie, Kilo Code, and Augment Code among others. (A single canonical skill tree shared via symlinks is a natural consequence of this convention, though not stated verbatim by the spec.)
+- **`.agents/skills/`** — The cross-agent convention from the [agentskills.io client implementation guide](https://agentskills.io/client-implementation/adding-skills-support), described there as "a widely-adopted convention for cross-client skill sharing" that makes skills "automatically visible" across compliant clients. The guide instructs all compliant clients to scan both their own native directory and `.agents/skills/`. Scanned by Codex, Copilot, OpenCode, Gemini CLI, Antigravity CLI, Grok Build (Cursor), Vibe, Pi, Amp, Factory, Junie, Kilo Code, and Augment Code among others. (A single canonical skill tree shared via symlinks is a natural consequence of this convention, though not stated verbatim by the spec.)
 
-- **`AGENTS.md`** — Open standard ([agents.md](https://agents.md)), stewarded by the **Agentic AI Foundation (AAIF)** under the Linux Foundation. Supported by Codex, Jules, Factory, Aider, goose, OpenCode, Zed, Warp, VS Code, Devin, Junie, Amp, Cursor, RooCode, Gemini CLI, Antigravity, Kilo Code, GitHub Copilot, Devin Desktop, Augment Code, and others. (Pi and Mistral Vibe also support AGENTS.md.)
+- **`AGENTS.md`** — Open standard ([agents.md](https://agents.md)), stewarded by the **Agentic AI Foundation (AAIF)** under the Linux Foundation. Supported by Codex, Jules, Factory, Aider, goose, OpenCode, Zed, Warp, VS Code, Devin, Junie, Amp, Grok Build (Cursor), RooCode, Gemini CLI, Antigravity, Kilo Code, GitHub Copilot, Devin Desktop, Augment Code, and others. (Pi and Mistral Vibe also support AGENTS.md.)
 
 - **`SKILL.md`** — [Agent Skills spec](https://agentskills.io/specification). Required frontmatter: `name` (max 64 chars, lowercase/digits/hyphens, must match the parent directory name), `description` (max 1024 chars). Optional: `license`, `compatibility` (max 500 chars, environment requirements), `metadata` (arbitrary string-to-string map — package versioning goes here, e.g., `metadata:\n  version: "1.0"`, since there is no top-level `version:` field). The `allowed-tools` frontmatter field is experimental. Structure: `skill-name/{SKILL.md, scripts/, references/, assets/}`. Spec repo: [github.com/agentskills/agentskills](https://github.com/agentskills/agentskills). Client list: [agentskills.io/clients](https://agentskills.io/clients).
 
-- **Subagent format split:** Claude Code, Copilot (`.agent.md`), OpenCode, and Cursor define agents as Markdown + YAML frontmatter. Codex uses Markdown+YAML for Agent Skills; TOML is used only for Codex's own internal subagent profile definitions (`.codex/agents/*.toml`). Vibe uses TOML for its internal subagent config profiles and Markdown+YAML for SKILL.md skills.
+- **Subagent format split:** Claude Code, Copilot (`.agent.md`), OpenCode, and Grok Build (Cursor) define agents as Markdown + YAML frontmatter. Codex uses Markdown+YAML for Agent Skills; TOML is used only for Codex's own internal subagent profile definitions (`.codex/agents/*.toml`). Vibe uses TOML for its internal subagent config profiles and Markdown+YAML for SKILL.md skills.
 
 All paths use Unix notation; `~` = `%USERPROFILE%` on Windows. `$CODEX_HOME`, `$VIBE_HOME` override their respective defaults. `PI_CODING_AGENT_DIR` overrides `~/.pi/agent/`.
 
 ---
 
-*Last verified: 20261126*
+*Last verified: 20261203*
