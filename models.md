@@ -1,6 +1,6 @@
 # Coding Agent Models
 
-Which models each coding agent lets you pick, and the exact ID to select each one — November 2026
+Which models each coding agent lets you pick, and the exact ID to select each one — December 2026
 
 A model's name is written the same way in every agent's table. Agents that accept any model from any configured provider list only the models they ship as built-in, default or recommended; the `Providers:` and `ID format:` lines say what else works.
 
@@ -25,7 +25,6 @@ ID format: Anthropic model ID (`claude-opus-5-5`); Bedrock takes an inference pr
 | **Claude Opus 4.8** ◆ | `claude-opus-4-8` | `claude-opus-4-8[1m]` |
 | **Claude Opus 4.7** ◆ | `claude-opus-4-7` | — |
 | **Claude Opus 4.6** ◆ | `claude-opus-4-6` | `claude-opus-4-6[1m]` |
-| **Claude Opus 4.5** ◆ | `claude-opus-4-5-20251101` | `claude-opus-4-5` |
 | **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5` | `sonnet`, `sonnet[1m]` |
 | **Claude Sonnet 5** ◆ | `claude-sonnet-5` | — |
 | **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6` | `claude-sonnet-4-6[1m]` |
@@ -115,12 +114,12 @@ ID format: lowercase ID with dotted versions (`claude-opus-5.5`); IDE pickers sh
 
 ---
 
-## Cursor — Anysphere
+## Grok Build — SpaceX (formerly Cursor, Anysphere)
 
-Default: none named; `auto` selects Auto (Cost, Balance or Intelligence routing), and team admins can impose Auto as the default
-Select: model picker in the editor, `agent --model <id>`, `/model [filter]` in the CLI, `model` in `~/.cursor/cli-config.json`, `model:` in subagent frontmatter (default `inherit`); `agent models` or `--list-models` lists IDs for the account
-Providers: Cursor-served models from Cursor, Anthropic, OpenAI, Google, Meta, Moonshot and Z.ai; third-party models need a Premium plan or above
-ID format: Cursor's own ID per model (`claude-opus-5-5`, `gpt-5.6-sol`, `grok-4.7`); effort and speed variants are suffixes (`-high`, `-fast`). Many older models are hidden by default and must be enabled in Settings → Models. Menu labels for older Anthropic models put the version first (`Claude 4.6 Opus`)
+Default: none named for the Agents Window; Auto (Grok Build Router: Cost, Balance or Intelligence modes) is recommended for everyday use, and team admins can impose Auto as the default. Terminal UI (`grok`): no single built-in default; `[models] default` in `config.toml` sets one (e.g. `default = "grok-build"`)
+Select: Agents Window — model picker in the editor, `model:` in subagent frontmatter (default `inherit`); Terminal UI — `-m` / `--model <id>`, `GROK_DEFAULT_MODEL`, `default` under `[models]` in `~/.grok/config.toml` or `$GROK_HOME/config.toml`; `allowed_models` / `hidden_models` / `disabled_models` glob lists restrict or hide models from the picker
+Providers: Grok Build-served models from Grok/xAI, Anthropic, OpenAI, Google, Meta, Moonshot and Z.ai; third-party models need a Premium plan or above (billed at API list price)
+ID format: Grok Build's own ID per model (`claude-opus-5-5`, `gpt-6.2-sol`, `grok-4.7`); effort and speed variants are suffixes (`-high`, `-fast`). Many older models are hidden by default and must be enabled in Settings → Models
 
 | Model | ID | Aliases |
 |---|---|---|
@@ -136,30 +135,18 @@ ID format: Cursor's own ID per model (`claude-opus-5-5`, `gpt-5.6-sol`, `grok-4.
 | **Claude Opus 4.8** ◆ | `claude-opus-4-8` | `claude-opus-4-8-fast` |
 | **Claude Opus 4.7** ◆ | `claude-opus-4-7` | `Claude Opus 4.7 (fast mode)` |
 | **Claude Opus 4.6** ◆ | `claude-4-6-opus` | — |
-| **Claude Opus 4.5** ◆ | `claude-4-5-opus` | — |
 | **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5` | — |
 | **Claude Sonnet 5** ◆ | `claude-sonnet-5` | — |
 | **Claude Sonnet 4.6** ◆ | `claude-4-6-sonnet` | — |
-| **Claude Sonnet 4.5** ◆ | `claude-4-5-sonnet` | — |
-| **Claude Sonnet 4** ◆ | `claude-4-sonnet` | `Claude 4 Sonnet 1M` |
 | **Claude Haiku 5.5** ◆ | `claude-haiku-5-5` | — |
 | **Claude Haiku 4.5** ◆ | `claude-4-5-haiku` | — |
-| **GPT-5.6 Sol** ◆ | `gpt-5.6-sol` | — |
-| **GPT-5.6 Terra** ◆ | `gpt-5.6-terra` | — |
-| **GPT-5.6 Luna** ◆ | `gpt-5.6-luna` | — |
-| **GPT-5.5** ◆ | `gpt-5.5` | — |
-| **GPT-5.4** ◆ | `gpt-5.4` | — |
-| **GPT-5.4 mini** ◆ | `gpt-5.4-mini` | — |
-| **GPT-5.4 nano** ◆ | `gpt-5.4-nano` | — |
-| **GPT-5.3-Codex** ◆ | `gpt-5.3-codex` | `gpt-5.3-codex-high` |
-| **GPT-5.2** ◆ | `gpt-5.2` | `gpt-5.2-high` |
-| **GPT-5.2-Codex** ◆ | `gpt-5.2-codex` | — |
-| **GPT-5.1-Codex** ◆ | `gpt-5.1-codex` | — |
-| **GPT-5.1-Codex-Max** ◆ | `gpt-5.1-codex-max` | — |
-| **GPT-5.1-Codex-Mini** ◆ | `gpt-5.1-codex-mini` | — |
-| **GPT-5** ◆ | `gpt-5` | `gpt-5-high`, `gpt-5-fast`, `gpt-5-high-fast`, `gpt-5-low-fast` |
-| **GPT-5-Codex** ◆ | `gpt-5-codex` | — |
-| **GPT-5 mini** ◆ | `gpt-5-mini` | — |
+| **GPT-6.2 Astra** ◆ | `gpt-6.2-astra` | — |
+| **GPT-6.2 Sol** ◆ | `gpt-6.2-sol` | — |
+| **GPT-6 Astra** ◆ | `gpt-6-astra` | — |
+| **GPT-6.1 Sol** ◆ | `gpt-6.1-sol` | — |
+| **GPT-6 Sol** ◆ | `gpt-6-sol` | — |
+| **GPT-6.1 Terra** ◆ | `gpt-6.1-terra` | — |
+| **GPT-6 Luna** ◆ | `gpt-6-luna` | — |
 | **Gemini 4 Neon** ◆ | `gemini-4-neon` | — |
 | **Gemini 4 Hydrogen** ◆ | `gemini-4-hydrogen` | — |
 | **Gemini 4 Carbon** ◆ | `gemini-4-carbon` | — |
@@ -183,13 +170,11 @@ ID format: Cursor's own ID per model (`claude-opus-5-5`, `gpt-5.6-sol`, `grok-4.
 | **GLM-5.2** ◆ | `glm-5.2` | — |
 
 **Sources:**
-[Models & Pricing](https://cursor.com/docs/models-and-pricing) ·
-[Models](https://cursor.com/docs/models) ·
-[Claude Opus 5.5 model page](https://cursor.com/docs/models/claude-opus-5-5) ·
-[CLI parameters](https://cursor.com/docs/cli/reference/parameters) ·
-[CLI configuration](https://cursor.com/docs/cli/reference/configuration) ·
-[CLI slash commands](https://cursor.com/docs/cli/reference/slash-commands) ·
-[Cursor Router](https://cursor.com/docs/cursor-router)
+[Agents Window: Models & Pricing](https://docs.grok.com/build/agents-window/models-and-pricing) ·
+[Agents Window docs](https://docs.grok.com/build/agents-window) ·
+[Terminal UI overview](https://docs.grok.com/build/overview) ·
+[Terminal UI settings reference](https://docs.grok.com/build/settings/reference) ·
+[Subagents](https://docs.grok.com/build/agents-window/subagents)
 
 ---
 
@@ -241,8 +226,13 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **GPT-5.3-Codex** ◆ | `opencode/gpt-5.3-codex` | — |
 | **GPT-5.3-Codex-Spark** ◆ | `opencode/gpt-5.3-codex-spark` | — |
 | **GPT-5.2** ◆ | `opencode/gpt-5.2` | — |
+| **GPT-5.2-Codex** ◆ | `opencode/gpt-5.2-codex` | — |
 | **GPT-5.1** ◆ | `opencode/gpt-5.1` | — |
+| **GPT-5.1-Codex** ◆ | `opencode/gpt-5.1-codex` | — |
+| **GPT-5.1-Codex-Max** ◆ | `opencode/gpt-5.1-codex-max` | — |
+| **GPT-5.1-Codex-Mini** ◆ | `opencode/gpt-5.1-codex-mini` | — |
 | **GPT-5** ◆ | `opencode/gpt-5` | — |
+| **GPT-5-Codex** ◆ | `opencode/gpt-5-codex` | — |
 | **GPT-5 nano** ◆ | `opencode/gpt-5-nano` | — |
 | **Claude Fable 5.2** ◆ | `opencode/claude-fable-5-2` | — |
 | **Claude Fable 5.1** ◆ | `opencode/claude-fable-5-1` | — |
@@ -252,11 +242,9 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **Claude Opus 4.8** ◆ | `opencode/claude-opus-4-8` | — |
 | **Claude Opus 4.7** ◆ | `opencode/claude-opus-4-7` | — |
 | **Claude Opus 4.6** ◆ | `opencode/claude-opus-4-6` | — |
-| **Claude Opus 4.5** ◆ | `opencode/claude-opus-4-5` | — |
 | **Claude Sonnet 5.5** ◆ | `opencode/claude-sonnet-5-5` | — |
 | **Claude Sonnet 5** ◆ | `opencode/claude-sonnet-5` | — |
 | **Claude Sonnet 4.6** ◆ | `opencode/claude-sonnet-4-6` | — |
-| **Claude Sonnet 4.5** ◆ | `opencode/claude-sonnet-4-5` | — |
 | **Claude Haiku 5.5** ◆ | `opencode/claude-haiku-5-5` | `opencode-go/claude-haiku-5-5` |
 | **Claude Haiku 4.5** ◆ | `opencode/claude-haiku-4-5` | — |
 | **Gemini 4 Neon** ◆ | `opencode/gemini-4-neon` | — |
@@ -284,40 +272,37 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **Qwen3.5-Plus** ◆ | `opencode/qwen3.5-plus` | — |
 | **DeepSeek-V4.1-Flash** ◆ | `opencode/deepseek-v4.1-flash` | `opencode-go/deepseek-v4.1-flash`, `opencode/deepseek-v4.1-flash-free` |
 | **DeepSeek-V4-Pro** ◆ | `opencode/deepseek-v4-pro` | `opencode-go/deepseek-v4-pro` |
+| **MiniMax-M4** ◆ | `opencode-go/minimax-m4` | — |
 | **MiniMax-M3** ◆ | `opencode/minimax-m3` | `opencode-go/minimax-m3` |
 | **MiniMax-M3.1-Flash** ◆ | `opencode-go/minimax-m3.1-flash` | `opencode/minimax-m3.1-flash` |
 | **MiniMax-M2.7** ◆ | `opencode/minimax-m2.7` | — |
+| **MiniMax-M2.5** ◆ | `opencode/minimax-m2.5` | — |
+| **GLM-5.4** ◆ | `opencode-go/glm-5.4` | — |
 | **GLM-5.3-Flash** ◆ | `opencode/glm-5.3-flash` | `opencode-go/glm-5.3-flash`, `opencode/glm-5.3-flash-free` |
 | **GLM-5.3** ◆ | `opencode/glm-5.3` | `opencode-go/glm-5.3` |
-| **GLM-5.2** ◆ | `opencode/glm-5.2` | `opencode-go/glm-5.2` |
 | **Kimi K3.1 Pro** ◆ | `opencode/kimi-k3.1-pro` | `opencode-go/kimi-k3.1-pro` |
 | **Kimi K3** ◆ | `opencode/kimi-k3` | `opencode-go/kimi-k3` |
-| **Kimi K2.7 Code** ◆ | `opencode/kimi-k2.7-code` | `opencode-go/kimi-k2.7-code` |
 | **Kimi K2.6** ◆ | `opencode/kimi-k2.6` | — |
+| **Kimi K2.5** ◆ | `opencode/kimi-k2.5` | — |
 | **Mistral Large 4** ◆ | `opencode/mistral-large-4` | — |
-| **Jev 1.14** ◆ | `opencode/jev-1.14` | — |
-| **Jev 1.13** ◆ | `opencode/jev-1.13` | `opencode/jev-1.13-free` |
-| **LongCat-2.5** ◆ | `opencode/longcat-2.5-free` | `opencode-go/longcat-2.5-free` |
+| **LongCat-2.5** ◆ | `opencode/longcat-2.5-free` | `opencode-go/longcat-2.5` |
 | **MiMo-V2.6-Pro** ◆ | `opencode-go/mimo-v2.6-pro` | — |
 | **MiMo-V2.6-Flash** ◆ | `opencode-go/mimo-v2.6-flash` | `opencode/mimo-v2.6-flash-free` |
-| **Hy4 Flash** ◆ | `opencode-go/hy4-flash-free` | `opencode/hy4-flash-free` |
-| **MiMo-V2.5-Pro** ◆ | `opencode-go/mimo-v2.5-pro` | — |
-| **MiMo-V2.5** ◆ | `opencode-go/mimo-v2.5` | — |
+| **Hy4 Flash** ◆ | `opencode-go/hy4-flash` | `opencode/hy4-flash-free` |
 | **Hy4** ◆ | `opencode-go/hy4` | — |
-| **Hy4 preview** ◆ | `opencode-go/hy4-preview` | — |
 | **Hy3** ◆ | `opencode-go/hy3` | — |
-| **Step 5 Preview** ◆ | `opencode-go/step-5-preview` | — |
+| **Step 5** ◆ | `opencode-go/step-5` | — |
 | **Big Pickle** ◆ | `opencode/big-pickle` | — |
+| **Tinsel Alpha** ◆ | `opencode/tinsel-alpha-free` | — |
 | **Tidepool Alpha** ◆ | `opencode/tidepool-alpha-free` | — |
 | **Seaglass Alpha** ◆ | `opencode/seaglass-alpha-free` | — |
-| **Beam 1.0** ◆ | `opencode/beam-free` | `opencode-go/beam-free` |
+| **Beam 1.0** ◆ | `opencode/beam-free` | `opencode-go/beam-contributor` |
 | **Iceman** ◆ | `opencode/iceman-free` | — |
 | **Iceman Contributor** ◆ | `opencode-go/iceman-contributor-free` | — |
 | **Flint 40B** ◆ | `opencode/flint-40b-free` | — |
-| **Inkling 2 Small** ◆ | `opencode/inkling-2-small-free` | — |
-| **Nemotron 3 Ultra** ◆ | `opencode/nemotron-3-ultra-free` | — |
 | **Nemotron 3.5 Lightning** ◆ | `opencode/nemotron-3.5-lightning-free` | — |
 | **Nemotron 3.5 Super VL** ◆ | `opencode/nemotron-3.5-super-vl-free` | — |
+| **SubQ Savant 1.4** ◆ | `opencode/subq-savant-1.4-free` | `opencode-go/subq-savant-1.4-free` |
 
 **Sources:**
 [Models](https://opencode.ai/docs/models/) ·
@@ -346,11 +331,11 @@ ID format: `<provider>/<model-id>` with an optional `:<thinking>` suffix (e.g. `
 | **gpt-oss-120b** ○ | `groq/openai/gpt-oss-120b` | `cerebras/gpt-oss-120b` |
 | **DeepSeek-V4-Pro** ◆ | `deepseek/deepseek-v4-pro` | — |
 | **Mistral Medium 3.5** ○ | `mistral/mistral-medium-latest` | — |
-| **GLM-5.3** ○ | `zai/glm-5.3` | `zai-coding-cn/glm-5.3`, `vercel-ai-gateway/zai/glm-5.3`, `baseten/zai-org/GLM-5.3` |
+| **GLM-5.3** ○ | `zai/glm-5.3` | `zai-coding-cn/glm-5.3`, `vercel-ai-gateway/zai/glm-5.3`, `baseten/zai-org/GLM-5.3`, `cloudflare-workers-ai/@cf/zai-org/glm-5.3`, `cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3` |
 | **MiniMax-M3** ○ | `minimax/MiniMax-M3` | `minimax-cn/MiniMax-M3` |
-| **Kimi K3.1 Pro** ○ | `opencode-go/kimi-k3.1-pro` | — |
+| **Kimi K3.1 Pro** ○ | `opencode-go/kimi-k3.1-pro` | `opencode/kimi-k3.1-pro` |
 | **Kimi K3** ○ | `fireworks/accounts/fireworks/models/kimi-k3` | `together/moonshotai/Kimi-K3` |
-| **Kimi K2.7 Code** ○ | `moonshotai/kimi-k2.7-code` | `moonshotai-cn/kimi-k2.7-code`, `opencode/kimi-k2.7-code`, `openrouter/moonshotai/kimi-k2.7-code`, `huggingface/moonshotai/Kimi-K2.7-Code`, `cloudflare-workers-ai/@cf/moonshotai/kimi-k2.7-code`, `cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code` |
+| **Kimi K2.7 Code** ○ | `moonshotai/kimi-k2.7-code` | `moonshotai-cn/kimi-k2.7-code`, `opencode/kimi-k2.7-code`, `openrouter/moonshotai/kimi-k2.7-code`, `huggingface/moonshotai/Kimi-K2.7-Code` |
 | **Kimi For Coding** ○ | `kimi-coding/kimi-for-coding` | — |
 | **Nemotron 3.5 Super VL** ○ | `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b` | — |
 | **Ling-3.1-flash** ○ | `ant-ling/Ling-3.1-flash` | — |
@@ -403,13 +388,13 @@ ID format: `<provider>/<model>` (`openai/gpt-6-astra`, `anthropic/claude-opus-5-
 
 | Model | ID | Aliases |
 |---|---|---|
-| **Claude Opus 5.5** ◆ | `Opus 5.5` | — |
-| **GPT-6 Astra** ◆ | `GPT-6 Astra` | — |
+| **Claude Opus 5.5** ◆ | `anthropic/claude-opus-5-5` | — |
+| **GPT-6 Astra** ◆ | `openai/gpt-6-astra` | — |
 | **GPT-6.1 Sol** ◆ | `openai/gpt-6.1-sol` | — |
-| **GLM-5.3-Flash** ◆ | `GLM-5.3-Flash` | — |
-| **Claude Fable 5.2** ◆ | `Fable 5.2` | — |
-| **Jev** ◆ | `Jev` | — |
-| **Gemini 3.7 Flash** ◆ | `Gemini 3.7 Flash` | — |
+| **GLM-5.3-Flash** ◆ | `zhipuai/glm-5.3-flash` | — |
+| **Claude Fable 5.2** ◆ | `anthropic/claude-fable-5-2` | — |
+| **Jev** ◆ | `typesafe/jev` | — |
+| **Gemini 3.7 Flash** ◆ | `google/gemini-3.7-flash` | — |
 
 **Sources:**
 [Modes & Models](https://ampcode.com/modes) ·
@@ -440,7 +425,7 @@ ID format: `<model>-<effort>` slugs from `agy models`; display labels such as `G
 | **Claude Opus 5.5** ◆ | `claude-opus-5-5-medium` | `claude-opus-5-5-low`, `claude-opus-5-5-high`, `claude-opus-5-5-max` |
 | **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5-medium` | `claude-sonnet-5-5-low`, `claude-sonnet-5-5-high`, `claude-sonnet-5-5-max` |
 | **Orchestrator (Neon)** ◆ | `Orchestrator (Neon)` | — |
-| **Orchestrator (Carbon)** ◆ | `Orchestrator (Carbon)` | — |
+| **Orchestrator (Carbon)** ◆ | `Orchestrator (Carbon)` | `gemini-pro-orchestrator` |
 
 **Sources:**
 [Choose a model](https://antigravity.google/docs/models/) ·
@@ -461,6 +446,7 @@ ID format: short or long names from `auggie models list` (short names look like 
 
 | Model | ID | Aliases |
 |---|---|---|
+| **Claude Fable 5.2** ○ | `Claude Fable 5.2` | — |
 | **Claude Fable 5.1** ○ | `Claude Fable 5.1` | — |
 | **Claude Fable 5** ○ | `Claude Fable 5` | — |
 | **Claude Opus 5.5** ○ | `Claude Opus 5.5` | — |
@@ -473,12 +459,16 @@ ID format: short or long names from `auggie models list` (short names look like 
 | **Claude Sonnet 4.6** ○ | `Claude Sonnet 4.6` | — |
 | **Claude Haiku 5.5** ○ | `Claude Haiku 5.5` | — |
 | **DeepSeek-V4.1-Flash** ○ | `DeepSeek V4.1 Flash 1017` | `DeepSeek V4.1 Flash` |
+| **Gemini 4 Carbon** ○ | `Gemini 4 Carbon` | — |
 | **Gemini 4 Neon** ○ | `Gemini 4 Neon` | — |
 | **Gemini 4 Argon** ○ | `Gemini 4 Argon` | — |
+| **Gemini 4 Hydrogen** ○ | `Gemini 4 Hydrogen` | — |
 | **Gemini 3.8 Flash** ○ | `Gemini 3.8 Flash` | — |
 | **Gemini 3.7 Flash** ○ | `Gemini 3.7 Flash` | — |
 | **Gemini 3.1 Pro** ○ | `Gemini 3.1 Pro` | — |
 | **GLM-5.3-Flash** ○ | `GLM 5.3 Flash` | — |
+| **GPT-6.2 Astra** ○ | `GPT-6.2 Astra` | — |
+| **GPT-6.2 Sol** ○ | `GPT-6.2 Sol` | — |
 | **GPT-6 Astra** ○ | `GPT-6 Astra` | — |
 | **GPT-6.1 Sol** ○ | `GPT-6.1 Sol` | — |
 | **GPT-6.1 Terra** ○ | `GPT-6.1 Terra` | — |
@@ -491,8 +481,9 @@ ID format: short or long names from `auggie models list` (short names look like 
 | **Grok 4.7** ○ | `Grok 4.7` | — |
 | **Grok 4.6** ○ | `Grok 4.6` | — |
 | **Grok 4.5** ○ | `Grok 4.5` | — |
+| **Kimi K3.1 Pro** ○ | `Kimi K3.1 Pro` | — |
 | **Kimi K3** ○ | `Kimi K3` | — |
-| **Prism (Claude + Gemini)** ○ | `Prism (Claude + Gemini)` | — |
+| **Prism (Claude)** ○ | `Prism (Claude)` | — |
 | **Prism (GPT)** ○ | `Prism (GPT)` | — |
 
 **Sources:**
@@ -566,12 +557,17 @@ ID format: a `models:` entry pairs `provider:` with `model:`; the ID column show
 | **GPT-5** ◆ | `gpt-5` (`openai`) | — |
 | **GPT-4o** ◆ | `gpt-4o` (`openai`) | — |
 | **Gemini 3.1 Pro** ◆ | `gemini-3.1-pro-preview` (`gemini`) | — |
-| **Codestral** ◆ | `codestral-latest` (`mistral`) | — |
-| **Gemma 4** ◆ | `gemma4` (`ollama`) | — |
-| **Llama 3.1 8B** ◆ | `llama3.1:8b` (`ollama`) | — |
-| **DeepSeek-Coder-V2 16B** ◆ | `deepseek-coder-v2:16b` (`ollama`) | — |
+| **Codestral** ◆ | `codestral` (`mistral`) | — |
+| **Devstral Medium** ◆ | `devstral-medium` (`mistral`) | — |
+| **Gemma 3 4B** ◆ | `gemma3-4b` (`ollama`) | — |
+| **Qwen3 Coder 30B** ◆ | `qwen3-coder-30b` (`ollama`) | — |
+| **Devstral** ◆ | `devstral` (`ollama`) | — |
+| **gpt-oss-20b** ◆ | `gpt-oss-20b` (`ollama`) | — |
+| **Qwen2.5-Coder 7B** ◆ | `qwen2.5-coder:7b` (`ollama`) | — |
 | **Qwen2.5-Coder 1.5B** ◆ | `qwen2.5-coder:1.5b` (`ollama`) | — |
+| **Nomic Embed Text** ◆ | `nomic-embed-text-latest` (`ollama`) | — |
 | **Voyage Code 3** ◆ | `voyage-code-3` (`voyage`) | — |
+| **Voyage Rerank 2.5** ◆ | `rerank-2-5` (`voyage`) | — |
 
 **Sources:**
 [Models](https://docs.continue.dev/customize/models) ·
@@ -617,10 +613,9 @@ ID format: bare model ID; BYOK models are `custom:<display-name-with-dashes>-<in
 | **Claude Fable 5** ◆ | `claude-fable-5` | — |
 | **Claude Opus 5.5** ◆ | `claude-opus-5-5` | `claude-opus-5-5-fast` |
 | **Claude Opus 5** ◆ | `claude-opus-5` | `claude-opus-5-fast` |
-| **Claude Opus 4.8** ◆ | `claude-opus-4-8` | `claude-opus-4-8-fast` |
+| **Claude Opus 4.8** ◆ | `claude-opus-4-8` | — |
 | **Claude Opus 4.7** ◆ | `claude-opus-4-7` | — |
 | **Claude Opus 4.6** ◆ | `claude-opus-4-6` | — |
-| **Claude Opus 4.5** ◆ | `claude-opus-4-5-20251101` | — |
 | **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5` | — |
 | **Claude Sonnet 5** ◆ | `claude-sonnet-5` | — |
 | **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6` | — |
@@ -648,7 +643,6 @@ ID format: bare model ID; BYOK models are `custom:<display-name-with-dashes>-<in
 | **Gemini 3.1 Pro** ◆ | `gemini-3.1-pro-preview` | — |
 | **Gemini 3.8 Flash** ◆ | `gemini-3.8-flash` | — |
 | **Gemini 3.7 Flash** ◆ | `gemini-3.7-flash` | — |
-| **Gemini 3.6 Flash** ◆ | `gemini-3.6-flash` | — |
 | **Gemini 3.5 Flash** ◆ | `gemini-3.5-flash` | — |
 | **Gemini 3 Flash** ◆ | `gemini-3-flash-preview` | — |
 | **Grok 4.7** ◆ | `grok-4.7` | — |
@@ -666,14 +660,12 @@ ID format: bare model ID; BYOK models are `custom:<display-name-with-dashes>-<in
 | **Nemotron 3 Ultra** ◆ | `nemotron-3-ultra` | — |
 | **Nemotron 3.5 Super** ◆ | `nemotron-3.5-super` | — |
 | **DeepSeek-V4.1-Flash** ◆ | `deepseek-v4.1-flash` | `deepseek-v4.1-flash-1017` |
-| **DeepSeek-V4-Pro** ◆ | `deepseek-v4-pro` | — |
-| **DeepSeek-V4-Flash** ◆ | `deepseek-v4-flash-0731` | — |
 | **MiniMax-M3.1-Flash** ◆ | `minimax-m3.1-flash` | — |
 | **MiniMax-M3** ◆ | `minimax-m3` | — |
-| **MiniMax-M2.7** ◆ | `minimax-m2.7` | — |
 | **Muse Spark 1.3** ◆ | `muse-spark-1.3` | — |
 | **Muse Spark 1.2** ◆ | `muse-spark-1.2` | — |
 | **Beam 1.0** ◆ | `beam-1.0` | — |
+| **Amazon Ergo 1.0** ◆ | `ergo-1.0` | — |
 
 **Sources:**
 [Available Models](https://docs.factory.com/models) ·
@@ -687,7 +679,7 @@ ID format: bare model ID; BYOK models are `custom:<display-name-with-dashes>-<in
 
 ## Gemini CLI — Google
 
-Default: `auto` (routes each request between a Pro and a Flash model)
+Default: `auto`; Auto (Gemini 3) routes each request between `gemini-3-pro-preview` and `gemini-3-flash-preview`, and a legacy Auto (Gemini 2.5) option routes between `gemini-2.5-pro` and `gemini-2.5-flash`. Unpaid tier and Google One users were moved to Antigravity CLI; Gemini CLI isn't optimized for Gemini 4 Neon
 Select: `--model <id>` / `-m`, `/model`, `model.name` in `~/.gemini/settings.json` or `.gemini/settings.json`, `GEMINI_MODEL`
 Providers: Google sign-in (Gemini Code Assist), Gemini API key, Vertex AI
 ID format: Gemini API model IDs, or the aliases `auto`, `pro`, `flash`, `flash-lite`
@@ -770,18 +762,15 @@ ID format: `<vendor>/<model>` on Nous Portal and OpenRouter; the provider's own 
 | **Kimi K3.1 Pro** ○ | `moonshotai/kimi-k3.1-pro` | — |
 | **MiniMax-M3.1-Flash** ○ | `minimax/minimax-m3.1-flash` | — |
 | **Step 5 Preview** ○ | `stepfun/step-5-preview` | — |
-| **LongCat-2.5** ○ | `meituan/longcat-2.5:free` | — |
-| **Solar Mini 4** ○ | `upstage/solar-mini4:free` | — |
-| **Qwen4-Max** ○ | `qwen/qwen4-max:free` | — |
-| **Hy4 Flash** ○ | `tencent/hy4-flash:free` | — |
-| **Step 3.7 Flash** ○ | `stepfun/step-3.7-flash:free` | — |
+| **Solar Mini 4.5** ○ | `upstage/solar-mini-4-5:free` | — |
+| **Tinsel Alpha** ○ | `stealth/tinsel-alpha` | — |
 
 **Sources:**
-[Configuring models](https://hermes-agent.nousresearch.com/docs/user-guide/configuring-models) ·
-[Providers](https://hermes-agent.nousresearch.com/docs/integrations/providers) ·
-[Nous Portal](https://hermes-agent.nousresearch.com/docs/integrations/nous-portal) ·
-[CLI commands](https://hermes-agent.nousresearch.com/docs/reference/cli-commands) ·
-[Slash commands](https://hermes-agent.nousresearch.com/docs/reference/slash-commands) ·
+[Configuring models](https://hermesagent.com/docs/user-guide/configuring-models) ·
+[Providers](https://hermesagent.com/docs/integrations/providers) ·
+[Nous Portal](https://hermesagent.com/docs/integrations/nous-portal) ·
+[CLI commands](https://hermesagent.com/docs/reference/cli-commands) ·
+[Slash commands](https://hermesagent.com/docs/reference/slash-commands) ·
 [Nous Portal recommended models feed](https://portal.nousresearch.com/api/nous/recommended-models)
 
 ---
@@ -814,7 +803,7 @@ ID format: JetBrains aliases; each alias points to a model version JetBrains pic
 
 ---
 
-## Kilo Code — Kilo
+## Kilo Code — Anaconda
 
 Default: `kilo-auto/free` (Auto Free, when no model is set in config, session or organization)
 Select: model selector or `/models` (VS Code, JetBrains), `Ctrl+X m` or `/models` (TUI), `kilo run --model <provider>/<model>` (`-m`), `model` in `kilo.jsonc`, `agent.<name>.model`, `/variant` for reasoning effort
@@ -855,9 +844,15 @@ ID format: `<vendor>/<model>` (e.g. `anthropic/claude-opus-4.7`); Kilo Gateway r
 | **Gemini 4 Argon** ◆ | `google/gemini-4-argon` | — |
 | **Kimi K3.1 Pro** ◆ | `moonshotai/kimi-k3.1-pro` | — |
 | **Kimi K3** ◆ | `moonshotai/kimi-k3` | — |
+| **MiniMax-M4** ◆ | `minimax/minimax-m4` | — |
 | **MiniMax-M3.1-Flash** ◆ | `minimax/minimax-m3.1-flash` | — |
 | **MiMo-V2.6-Pro** ◆ | `xiaomi/mimo-v2.6-pro` | `xiaomi/mimo-v2.6-pro-ultraspeed` |
+| **GLM-5.4** ◆ | `z-ai/glm-5.4` | — |
 | **GLM-5.3** ◆ | `z-ai/glm-5.3` | `z-ai/glm-5.3-prime` |
+| **Mistral Large 4** ◆ | `mistralai/mistral-large-4-0` | — |
+| **Solar Mini 4.5** ◆ | `upstage/solar-mini-4-5` | — |
+| **Tinsel Alpha** ◆ | `stealth/tinsel-alpha` | — |
+| **Amazon Ergo 1.0** ◆ | `amazon/ergo-1.0` | — |
 | **Nemotron 3.5 Super VL** ◆ | `nvidia/nemotron-3.5-super-vl:free` | — |
 | **Beam 1.0** ◆ | `reflection/beam-1.0-501b-a23b` | — |
 
@@ -905,6 +900,7 @@ ID format: lowercase, hyphenated, dotted version (`claude-opus-4.8`); `kiro-cli 
 | **MiniMax-M2.1** ◆ | `MiniMax M2.1` | — |
 | **GLM-5** ◆ | `GLM-5` | — |
 | **Qwen3-Coder-Next** ◆ | `Qwen3 Coder Next` | — |
+| **Amazon Ergo** ◆ | `Amazon Ergo` | — |
 
 **Sources:**
 [Models](https://kiro.dev/docs/models/) ·
@@ -972,6 +968,7 @@ ID format: LiteLLM `<provider>/<model>`, e.g. `openhands/<model>`, `anthropic/<m
 | **GLM-5.3-Flash** ○ | `openhands/glm-5.3-flash` | `openrouter/z-ai/glm-5.3-flash`, `openhands/glm-5.3-flashx` |
 | **GLM-5.2** ○ | `openhands/glm-5.2` | `openrouter/z-ai/glm-5.2` |
 | **Nemotron 3.5 Lightning** ○ | `openhands/nemotron-3.5-lightning-30b-a3b` | — |
+| **Nemotron 3.5 Bolt** ○ | `openhands/nemotron-3.5-bolt-e4b` | — |
 | **Nemotron 3 Nano** ○ | `openhands/nemotron-3-nano` | — |
 | **Nemotron 3 Nano Omni** ○ | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | — |
 | **Nemotron 3 Super** ○ | `openhands/nemotron-3-super-120b-a12b` | — |
@@ -1018,7 +1015,6 @@ ID format: model UID as listed on the Models page, with effort and speed suffixe
 | **Claude Opus 4.8** ◆ | `claude-opus-4-8-medium` | `claude-opus-4-8-high-fast`, `claude-opus-4-8-high`, `claude-opus-4-8-low-fast`, `claude-opus-4-8-low`, `claude-opus-4-8-max-fast`, `claude-opus-4-8-max`, `claude-opus-4-8-medium-fast`, `claude-opus-4-8-xhigh-fast`, `claude-opus-4-8-xhigh` |
 | **Claude Opus 4.7** ◆ | `claude-opus-4-7-medium` | `claude-opus-4-7-high`, `claude-opus-4-7-low`, `claude-opus-4-7-max`, `claude-opus-4-7-xhigh` |
 | **Claude Opus 4.6** ◆ | `claude-opus-4-6` | `claude-opus-4-6-1m`, `claude-opus-4-6-thinking-1m`, `claude-opus-4-6-thinking` |
-| **Claude Opus 4.5** ◆ | `MODEL_CLAUDE_4_5_OPUS` | `MODEL_CLAUDE_4_5_OPUS_THINKING` |
 | **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5-medium` | `claude-sonnet-5-5-high`, `claude-sonnet-5-5-low`, `claude-sonnet-5-5-max`, `claude-sonnet-5-5-xhigh` |
 | **Claude Sonnet 5** ◆ | `claude-sonnet-5-medium` | `claude-sonnet-5-high`, `claude-sonnet-5-low`, `claude-sonnet-5-max`, `claude-sonnet-5-xhigh` |
 | **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6` | `claude-sonnet-4-6-1m`, `claude-sonnet-4-6-thinking-1m`, `claude-sonnet-4-6-thinking` |
@@ -1084,4 +1080,4 @@ ID format: model UID as listed on the Models page, with effort and speed suffixe
 
 ---
 
-*Last verified: 20261130*
+*Last verified: 20261207*
