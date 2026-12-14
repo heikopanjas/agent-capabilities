@@ -40,13 +40,14 @@ ID format: Anthropic model ID (`claude-opus-5-5`); Bedrock takes an inference pr
 
 ## Codex CLI — OpenAI
 
-Default: none named; when `model` is unset Codex uses a recommended model for the account (the docs' sample config sets `gpt-6.2-sol`; `gpt-6.2-astra` is recommended for demanding work)
+Default: none named; when `model` is unset Codex uses a recommended model for the account (the docs' sample config sets `gpt-6.2-sol`; `gpt-6.3-astra` is recommended for demanding work)
 Select: `--model <id>` / `-m <id>`, `codex exec -m <id>`, `/model`, `model` in `~/.codex/config.toml`; effort via `model_reasoning_effort` (`low`, `medium`, `high`, `xhigh`, `max`, `ultra`, depending on model) or `/model` → More reasoning
 Providers: `openai` (default), `ollama`, `lmstudio`, `amazon-bedrock`; custom providers under `[model_providers.<id>]` must serve the Responses API
 ID format: bare model ID; the provider is set separately with `model_provider`
 
 | Model | ID | Aliases |
 |---|---|---|
+| **GPT-6.3 Astra** ◆ | `gpt-6.3-astra` | — |
 | **GPT-6.2 Astra** ◆ | `gpt-6.2-astra` | — |
 | **GPT-6.2 Sol** ◆ | `gpt-6.2-sol` | — |
 | **GPT-6 Astra** ◆ | `gpt-6-astra` | — |
@@ -71,6 +72,7 @@ ID format: lowercase ID with dotted versions (`claude-opus-5.5`); IDE pickers sh
 
 | Model | ID | Aliases |
 |---|---|---|
+| **GPT-6.3 Astra** ◆ | `GPT-6.3 Astra` | — |
 | **GPT-6.2 Astra** ◆ | `GPT-6.2 Astra` | — |
 | **GPT-6.2 Sol** ◆ | `GPT-6.2 Sol` | — |
 | **GPT-6 Astra** ◆ | `gpt-6-astra` | — |
@@ -147,6 +149,7 @@ ID format: Grok Build's own ID per model (`claude-opus-5-5`, `gpt-6.2-sol`, `gro
 | **GPT-6 Sol** ◆ | `gpt-6-sol` | — |
 | **GPT-6.1 Terra** ◆ | `gpt-6.1-terra` | — |
 | **GPT-6 Luna** ◆ | `gpt-6-luna` | — |
+| **GPT-6.3 Astra** ◆ | `gpt-6.3-astra` | — |
 | **Gemini 4 Neon** ◆ | `gemini-4-neon` | — |
 | **Gemini 4 Hydrogen** ◆ | `gemini-4-hydrogen` | — |
 | **Gemini 4 Carbon** ◆ | `gemini-4-carbon` | — |
@@ -161,6 +164,7 @@ ID format: Grok Build's own ID per model (`claude-opus-5-5`, `gpt-6.2-sol`, `gro
 | **Gemini 3 Flash** ◆ | `gemini-3-flash` | — |
 | **Gemini 2.5 Flash** ◆ | `gemini-2.5-flash` | — |
 | **DeepSeek-V4.1-Flash** ◆ | `deepseek-v4.1-flash-1017` | — |
+| **Muse Ember 1.1** ○ | `muse-ember-1.1` | — |
 | **Muse Wonder 1.0** ◆ | `muse-wonder-1.0` | — |
 | **Muse Spark 1.3** ◆ | `muse-spark-1.3` | — |
 | **Kimi K3** ◆ | `kimi-k3` | — |
@@ -213,6 +217,7 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **GPT-6 Astra** ◆ | `opencode/gpt-6-astra` | — |
 | **GPT-6 Sol** ◆ | `opencode/gpt-6-sol` | — |
 | **GPT-6.1 Sol** ◆ | `opencode/gpt-6.1-sol` | — |
+| **GPT-6.3 Astra** ◆ | `opencode/gpt-6.3-astra` | — |
 | **GPT-6 Luna** ◆ | `opencode/gpt-6-luna` | `opencode-go/gpt-6-luna` |
 | **GPT-5.6 Sol** ◆ | `opencode/gpt-5.6-sol` | — |
 | **GPT-5.6 Terra** ◆ | `opencode/gpt-5.6-terra` | — |
@@ -226,13 +231,8 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **GPT-5.3-Codex** ◆ | `opencode/gpt-5.3-codex` | — |
 | **GPT-5.3-Codex-Spark** ◆ | `opencode/gpt-5.3-codex-spark` | — |
 | **GPT-5.2** ◆ | `opencode/gpt-5.2` | — |
-| **GPT-5.2-Codex** ◆ | `opencode/gpt-5.2-codex` | — |
 | **GPT-5.1** ◆ | `opencode/gpt-5.1` | — |
-| **GPT-5.1-Codex** ◆ | `opencode/gpt-5.1-codex` | — |
-| **GPT-5.1-Codex-Max** ◆ | `opencode/gpt-5.1-codex-max` | — |
-| **GPT-5.1-Codex-Mini** ◆ | `opencode/gpt-5.1-codex-mini` | — |
 | **GPT-5** ◆ | `opencode/gpt-5` | — |
-| **GPT-5-Codex** ◆ | `opencode/gpt-5-codex` | — |
 | **GPT-5 nano** ◆ | `opencode/gpt-5-nano` | — |
 | **Claude Fable 5.2** ◆ | `opencode/claude-fable-5-2` | — |
 | **Claude Fable 5.1** ◆ | `opencode/claude-fable-5-1` | — |
@@ -260,31 +260,32 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **Grok 4.6** ◆ | `opencode/grok-4.6` | — |
 | **Grok 4.5** ◆ | `opencode/grok-4.5` | — |
 | **Grok Build 0.1** ◆ | `opencode/grok-build-0.1` | — |
+| **Muse Ember 1.1** ○ | `opencode/muse-ember-1.1-free` | — |
 | **Muse Ember 1.0** ◆ | `opencode/muse-ember-1.0` | — |
 | **Muse Wonder 1.0** ◆ | `opencode/muse-wonder-1.0` | — |
 | **Muse Spark 1.3** ◆ | `opencode/muse-spark-1.3` | `opencode-go/muse-spark-1.3-contributor` |
 | **Muse Spark 1.2** ◆ | `opencode/muse-spark-1.2` | `opencode-go/muse-spark-1.2-contributor` |
 | **Qwen4-Max** ◆ | `opencode-go/qwen4-max` | — |
 | **Qwen3.8-Max** ◆ | `opencode/qwen3.8-max` | `opencode-go/qwen3.8-max` |
+| **Qwen3.8-Omni-Flash** ○ | `opencode/qwen3.8-omni-flash` | — |
 | **Qwen3.8-Flash** ◆ | `opencode/qwen3.8-flash` | `opencode-go/qwen3.8-flash` |
 | **Qwen3.7-Plus** ◆ | `opencode-go/qwen3.7-plus` | — |
 | **Qwen3.6-Plus** ◆ | `opencode/qwen3.6-plus` | — |
 | **Qwen3.5-Plus** ◆ | `opencode/qwen3.5-plus` | — |
-| **DeepSeek-V4.1-Flash** ◆ | `opencode/deepseek-v4.1-flash` | `opencode-go/deepseek-v4.1-flash`, `opencode/deepseek-v4.1-flash-free` |
+| **DeepSeek-V4.1-Flash** ◆ | `opencode/deepseek-v4.1-flash` | `opencode-go/deepseek-v4.1-flash`, `opencode/deepseek-v4.1-flash-free`, `opencode/deepseek-v4.1-flash-ultra-fast` |
 | **DeepSeek-V4-Pro** ◆ | `opencode/deepseek-v4-pro` | `opencode-go/deepseek-v4-pro` |
 | **MiniMax-M4** ◆ | `opencode-go/minimax-m4` | — |
 | **MiniMax-M3** ◆ | `opencode/minimax-m3` | `opencode-go/minimax-m3` |
 | **MiniMax-M3.1-Flash** ◆ | `opencode-go/minimax-m3.1-flash` | `opencode/minimax-m3.1-flash` |
 | **MiniMax-M2.7** ◆ | `opencode/minimax-m2.7` | — |
-| **MiniMax-M2.5** ◆ | `opencode/minimax-m2.5` | — |
 | **GLM-5.4** ◆ | `opencode-go/glm-5.4` | — |
 | **GLM-5.3-Flash** ◆ | `opencode/glm-5.3-flash` | `opencode-go/glm-5.3-flash`, `opencode/glm-5.3-flash-free` |
 | **GLM-5.3** ◆ | `opencode/glm-5.3` | `opencode-go/glm-5.3` |
 | **Kimi K3.1 Pro** ◆ | `opencode/kimi-k3.1-pro` | `opencode-go/kimi-k3.1-pro` |
 | **Kimi K3** ◆ | `opencode/kimi-k3` | `opencode-go/kimi-k3` |
 | **Kimi K2.6** ◆ | `opencode/kimi-k2.6` | — |
-| **Kimi K2.5** ◆ | `opencode/kimi-k2.5` | — |
 | **Mistral Large 4** ◆ | `opencode/mistral-large-4` | — |
+| **Amazon Ergo 1.0** ○ | `opencode/amazon-ergo-1.0` | — |
 | **LongCat-2.5** ◆ | `opencode/longcat-2.5-free` | `opencode-go/longcat-2.5` |
 | **MiMo-V2.6-Pro** ◆ | `opencode-go/mimo-v2.6-pro` | — |
 | **MiMo-V2.6-Flash** ◆ | `opencode-go/mimo-v2.6-flash` | `opencode/mimo-v2.6-flash-free` |
@@ -299,7 +300,7 @@ ID format: `<provider_id>/<model_id>`; the rows below are the curated OpenCode Z
 | **Beam 1.0** ◆ | `opencode/beam-free` | `opencode-go/beam-contributor` |
 | **Iceman** ◆ | `opencode/iceman-free` | — |
 | **Iceman Contributor** ◆ | `opencode-go/iceman-contributor-free` | — |
-| **Flint 40B** ◆ | `opencode/flint-40b-free` | — |
+| **Flint 1.1** ◆ | `opencode/flint-v1.1-free` | — |
 | **Nemotron 3.5 Lightning** ◆ | `opencode/nemotron-3.5-lightning-free` | — |
 | **Nemotron 3.5 Super VL** ◆ | `opencode/nemotron-3.5-super-vl-free` | — |
 | **SubQ Savant 1.4** ◆ | `opencode/subq-savant-1.4-free` | `opencode-go/subq-savant-1.4-free` |
@@ -327,15 +328,17 @@ ID format: `<provider>/<model-id>` with an optional `:<thinking>` suffix (e.g. `
 | **GPT-6.2 Sol** ○ | `openai/gpt-6.2-sol` | `openai-codex/gpt-6.2-sol`, `azure/gpt-6.2-sol` |
 | **GPT-6.1 Sol** ○ | `github-copilot/gpt-6.1-sol` | — |
 | **Gemini 4 Argon** ○ | `google/gemini-4-argon` | `google-vertex/gemini-4-argon` |
+| **Gemini 4 Hydrogen** ○ | `google-ai-ultra/gemini-4-hydrogen` | — |
 | **Grok 4.7** ○ | `xai/grok-4.7` | — |
 | **gpt-oss-120b** ○ | `groq/openai/gpt-oss-120b` | `cerebras/gpt-oss-120b` |
 | **DeepSeek-V4-Pro** ◆ | `deepseek/deepseek-v4-pro` | — |
+| **DeepSeek-V4.1-Flash** ○ | `radius/deepseek-v4.1-flash` | — |
 | **Mistral Medium 3.5** ○ | `mistral/mistral-medium-latest` | — |
 | **GLM-5.3** ○ | `zai/glm-5.3` | `zai-coding-cn/glm-5.3`, `vercel-ai-gateway/zai/glm-5.3`, `baseten/zai-org/GLM-5.3`, `cloudflare-workers-ai/@cf/zai-org/glm-5.3`, `cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3` |
 | **MiniMax-M3** ○ | `minimax/MiniMax-M3` | `minimax-cn/MiniMax-M3` |
 | **Kimi K3.1 Pro** ○ | `opencode-go/kimi-k3.1-pro` | `opencode/kimi-k3.1-pro` |
 | **Kimi K3** ○ | `fireworks/accounts/fireworks/models/kimi-k3` | `together/moonshotai/Kimi-K3` |
-| **Kimi K2.7 Code** ○ | `moonshotai/kimi-k2.7-code` | `moonshotai-cn/kimi-k2.7-code`, `opencode/kimi-k2.7-code`, `openrouter/moonshotai/kimi-k2.7-code`, `huggingface/moonshotai/Kimi-K2.7-Code` |
+| **Kimi K2.7 Code** ○ | `moonshotai/kimi-k2.7-code` | `moonshotai-cn/kimi-k2.7-code`, `openrouter/moonshotai/kimi-k2.7-code`, `huggingface/moonshotai/Kimi-K2.7-Code` |
 | **Kimi For Coding** ○ | `kimi-coding/kimi-for-coding` | — |
 | **Nemotron 3.5 Super VL** ○ | `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b` | — |
 | **Ling-3.1-flash** ○ | `ant-ling/Ling-3.1-flash` | — |
@@ -389,7 +392,8 @@ ID format: `<provider>/<model>` (`openai/gpt-6-astra`, `anthropic/claude-opus-5-
 | Model | ID | Aliases |
 |---|---|---|
 | **Claude Opus 5.5** ◆ | `anthropic/claude-opus-5-5` | — |
-| **GPT-6 Astra** ◆ | `openai/gpt-6-astra` | — |
+| **GPT-6.3 Astra** ◆ | `openai/gpt-6.3-astra` | — |
+| **Gemini 4 Neon** ◆ | `google/gemini-4-neon` | — |
 | **GPT-6.1 Sol** ◆ | `openai/gpt-6.1-sol` | — |
 | **GLM-5.3-Flash** ◆ | `zhipuai/glm-5.3-flash` | — |
 | **Claude Fable 5.2** ◆ | `anthropic/claude-fable-5-2` | — |
@@ -419,6 +423,8 @@ ID format: `<model>-<effort>` slugs from `agy models`; display labels such as `G
 | **Gemini 4 Neon** ◆ | `gemini-4-neon-medium` | `gemini-4-neon-low`, `gemini-4-neon-high`, `gemini-4-neon-xhigh`, `gemini-4-neon` |
 | **Gemini 4 Hydrogen** ◆ | `gemini-4-hydrogen-high` | `gemini-4-hydrogen-medium`, `gemini-4-hydrogen-low`, `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen` |
 | **Gemini 4 Carbon** ◆ | `gemini-4-carbon-high` | `gemini-4-carbon-medium`, `gemini-4-carbon-low`, `gemini-4-carbon` |
+| **Gemini 4 Argon** ◆ | `gemini-4-argon-high` | `gemini-4-argon-medium`, `gemini-4-argon-low`, `gemini-4-argon` |
+| **Gemini 3.8 Flash** ◆ | `gemini-3.8-flash-medium` | `gemini-3.8-flash-high`, `gemini-3.8-flash-low`, `gemini-3.8-flash` |
 | **Gemini 3.7 Flash** ◆ | `gemini-3.7-flash-medium` | `gemini-3.7-flash-high`, `gemini-3.7-flash-low`, `gemini-3.7-flash` |
 | **Gemini 3.6 Flash** ◆ | `gemini-3.6-flash-medium` | `gemini-3.6-flash-high`, `gemini-3.6-flash-low`, `gemini-3.6-flash` |
 | **Gemini 3.1 Pro** ◆ | `gemini-3.1-pro-high` | `gemini-3.1-pro-low`, `gemini-3.1-pro-preview` |
@@ -466,6 +472,7 @@ ID format: short or long names from `auggie models list` (short names look like 
 | **Gemini 3.8 Flash** ○ | `Gemini 3.8 Flash` | — |
 | **Gemini 3.7 Flash** ○ | `Gemini 3.7 Flash` | — |
 | **Gemini 3.1 Pro** ○ | `Gemini 3.1 Pro` | — |
+| **GLM-5.4** ○ | `GLM 5.4` | — |
 | **GLM-5.3-Flash** ○ | `GLM 5.3 Flash` | — |
 | **GPT-6.2 Astra** ○ | `GPT-6.2 Astra` | — |
 | **GPT-6.2 Sol** ○ | `GPT-6.2 Sol` | — |
@@ -621,6 +628,7 @@ ID format: bare model ID; BYOK models are `custom:<display-name-with-dashes>-<in
 | **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6` | — |
 | **Claude Haiku 5.5** ◆ | `claude-haiku-5-5` | — |
 | **Claude Haiku 4.5** ◆ | `claude-haiku-4-5-20251001` | — |
+| **GPT-6.3 Astra** ◆ | `gpt-6.3-astra` | `gpt-6.3-astra-fast` |
 | **GPT-6.2 Astra** ◆ | `gpt-6.2-astra` | `gpt-6.2-astra-fast`, `gpt-6.2-astra-ultrafast` |
 | **GPT-6.2 Sol** ◆ | `gpt-6.2-sol` | `gpt-6.2-sol-fast`, `gpt-6.2-sol-ultrafast` |
 | **GPT-6.1 Sol** ◆ | `gpt-6.1-sol` | `gpt-6.1-sol-ultrafast` |
@@ -716,8 +724,7 @@ ID format: provider ID (`GOOSE_PROVIDER`, e.g. `anthropic`, `openai`, `google`, 
 
 | Model | ID | Aliases |
 |---|---|---|
-| **Claude Sonnet 4.6** ◆ | `claude-sonnet-4-6` (`anthropic`) | — |
-| **Claude Sonnet 5.5** ○ | `anthropic/claude-sonnet-5.5` (`openrouter`) | — |
+| **Claude Sonnet 5.5** ◆ | `claude-sonnet-5-5` (`anthropic`) | `anthropic/claude-sonnet-5.5` (`openrouter`) |
 | **GPT-6.1 Sol** ○ | `gpt-6.1-sol` (`openai`) | — |
 | **GPT-5.5** ○ | `gpt-5.5` (`chatgpt_codex`) | — |
 | **Gemini 2.5 Pro** ○ | `gemini-2.5-pro` (`google`) | — |
@@ -725,7 +732,7 @@ ID format: provider ID (`GOOSE_PROVIDER`, e.g. `anthropic`, `openai`, `google`, 
 | **Grok 4.5** ○ | `grok-4.5` (`xai`) | — |
 | **GLM-5.3** ◆ | `glm-5.3` (`zai_coding_plan`) | — |
 | **GLM-5.3-Flash** ◆ | `glm-5.3-flash` (`zai_coding_plan`) | — |
-| **Muse Spark 1.3** ○ | `muse-spark-1.3` (`muse_code`) | — |
+| **Muse Spark 1.3** ○ | `muse-spark-1.3` (`meta`) | — |
 | **Phi-4** ○ | `Phi-4` (`azure_foundry`) | — |
 | **Qwen3** ○ | `qwen3` (`ollama`) | — |
 
@@ -829,6 +836,7 @@ ID format: `<vendor>/<model>` (e.g. `anthropic/claude-opus-4.7`); Kilo Gateway r
 | **Claude Opus 5.5** ◆ | `anthropic/claude-opus-5.5` | — |
 | **Claude Sonnet 5.5** ◆ | `anthropic/claude-sonnet-5.5` | — |
 | **Claude Haiku 5.5** ◆ | `anthropic/claude-haiku-5.5` | — |
+| **GPT-6.3 Astra** ◆ | `openai/gpt-6.3-astra` | — |
 | **GPT-6.2 Sol** ◆ | `openai/gpt-6.2-sol` | `openai/gpt-6.2-sol-pro` |
 | **GPT-6.2 Astra** ◆ | `openai/gpt-6.2-astra` | `openai/gpt-6.2-astra-pro` |
 | **GPT-6.1 Sol** ◆ | `openai/gpt-6.1-sol` | `openai/gpt-6.1-sol-pro` |
@@ -933,6 +941,7 @@ ID format: LiteLLM `<provider>/<model>`, e.g. `openhands/<model>`, `anthropic/<m
 | **Claude Fable 5** ○ | `openhands/claude-fable-5` | `anthropic/claude-fable-5` |
 | **Claude Haiku 5.5** ○ | `anthropic/claude-haiku-5-5` | `openrouter/anthropic/claude-haiku-5.5` |
 | **Claude Haiku 4.5** ○ | `anthropic/claude-haiku-4-5-20251001` | `openrouter/anthropic/claude-haiku-4.5` |
+| **GPT-6.3 Astra** ○ | `openai/gpt-6.3-astra` | — |
 | **GPT-6.2 Sol** ○ | `openhands/gpt-6.2-sol` | `openai/gpt-6.2-sol`, `openrouter/openai/gpt-6.2-sol` |
 | **GPT-6.2 Astra** ○ | `openhands/gpt-6.2-astra` | `openai/gpt-6.2-astra`, `openrouter/openai/gpt-6.2-astra` |
 | **GPT-6.1 Sol** ○ | `openhands/gpt-6.1-sol` | `openai/gpt-6.1-sol`, `openrouter/openai/gpt-6.1-sol` |
@@ -964,6 +973,7 @@ ID format: LiteLLM `<provider>/<model>`, e.g. `openhands/<model>`, `anthropic/<m
 | **Kimi K2.7 Code** ○ | `openhands/kimi-k2.7-code` | `openrouter/moonshotai/kimi-k2.7-code` |
 | **Kimi For Coding** ○ | `moonshot/kimi-for-coding` | — |
 | **Devstral 2** ○ | `openhands/devstral-2512` | `openhands/devstral-medium-2512`, `openrouter/mistralai/devstral-2512` |
+| **GLM-5.4** ○ | `glm-5.4` | — |
 | **GLM-5.3** ○ | `openhands/glm-5.3` | `openrouter/z-ai/glm-5.3` |
 | **GLM-5.3-Flash** ○ | `openhands/glm-5.3-flash` | `openrouter/z-ai/glm-5.3-flash`, `openhands/glm-5.3-flashx` |
 | **GLM-5.2** ○ | `openhands/glm-5.2` | `openrouter/z-ai/glm-5.2` |
@@ -999,7 +1009,7 @@ ID format: LiteLLM `<provider>/<model>`, e.g. `openhands/<model>`, `anthropic/<m
 
 ## Devin Desktop — Cognition
 
-Default: `swe-2-medium` (an enterprise team default overrides it; the free tier also defaults to SWE-2)
+Default: `swe-2-1-medium` (an enterprise team default overrides it; the free tier also defaults to SWE-2)
 Select: model picker under the agent input box; the Devin CLI harness it shares takes `devin --model <id>`, `/model <id>` and `agent.model` in `~/.config/devin/config.json`. `adaptive` picks a model per request, `fusion` opens the lead + sidekick picker, and short names `opus`, `sonnet`, `swe`, `codex`, `gpt` and `gemini` resolve to the newest model in that family
 Providers: Cognition-hosted; models from Anthropic, OpenAI, Google, xAI, DeepSeek, Z.ai, Moonshot, NVIDIA, Thinking Machines and Cognition (enterprise admins can restrict them with an allowlist)
 ID format: model UID as listed on the Models page, with effort and speed suffixes (`-low` … `-max`, `-fast` or `-priority`)
@@ -1080,4 +1090,4 @@ ID format: model UID as listed on the Models page, with effort and speed suffixe
 
 ---
 
-*Last verified: 20261207*
+*Last verified: 20261214*
